@@ -2,218 +2,165 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
-  Sparkles,
   ShieldCheck,
-  CheckCircle2,
   Clock,
-  Shirt,
-  Award,
-  ArrowRight,
-  Heart,
   Droplets,
-  Wind
+  RotateCcw,
+  ArrowRight,
+  Scale,
+  ListFilter,
+  WashingMachine,
+  Wind,
+  Shirt,
+  PackageCheck,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { PageHero, SectionHeading, Bubbles } from '@/components/layout/PageKit'
+
+const IMG = {
+  machines: 'https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?auto=format&fit=crop&w=900&q=80',
+  folded: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=500&q=80',
+}
+
+const PILLARS = [
+  { icon: ShieldCheck, title: 'Satu mesin, satu pelanggan', desc: 'Pakaianmu tidak pernah dicampur dengan cucian orang lain.', tone: 'bg-emerald-100 text-emerald-700' },
+  { icon: Droplets, title: 'Detergen ramah serat', desc: 'Formula lembut di kain, dengan pewangi yang tahan berhari-hari.', tone: 'bg-sky-100 text-sky-700' },
+  { icon: Clock, title: 'Tepat waktu', desc: 'Perkiraan selesai tercatat di nota dan dipantau lewat sistem.', tone: 'bg-amber-100 text-amber-700' },
+  { icon: RotateCcw, title: 'Cuci ulang gratis', desc: 'Kalau belum wangi atau masih ada noda, kami ulang tanpa biaya.', tone: 'bg-violet-100 text-violet-700' },
+]
+
+const STEPS = [
+  { icon: Scale, title: 'Terima & timbang', desc: 'Pakaian diperiksa, ditimbang di depan kamu, dan aroma parfum dicatat.' },
+  { icon: ListFilter, title: 'Pilah', desc: 'Bahan sensitif dipisah dan noda membandel dibersihkan lebih dulu.' },
+  { icon: WashingMachine, title: 'Cuci terpisah', desc: 'Satu mesin per nota, dengan detergen antibakteri dan air tersaring.' },
+  { icon: Wind, title: 'Keringkan', desc: 'Dikeringkan mesin dengan suhu terkontrol, tidak dijemur di luar.' },
+  { icon: Shirt, title: 'Setrika uap', desc: 'Uap bertekanan tinggi membuat kain licin tanpa merusak serat.' },
+  { icon: PackageCheck, title: 'Kemas & kabari', desc: 'Dibungkus rapi, lalu status di nota berubah jadi siap diambil.' },
+]
 
 export function AboutPage() {
-  const shouldReduceMotion = useReducedMotion()
-  const steps = [
-    { title: '1. Penerimaan & Timbang', desc: 'Pakaian diperiksa, ditimbang transparan, dan dicatat preferensi aroma parfumnya.' },
-    { title: '2. Pemilahan (Sorting)', desc: 'Pemisahan bahan sensitif dan pembersihan awal noda membandel (spotting).' },
-    { title: '3. Pencucian 1 Mesin 1 Nota', desc: 'Dicuci tersendiri dengan detergen antibakteri dan air terfiltrasi bersih.' },
-    { title: '4. Pengeringan Mesin Suhu Terkontrol', desc: 'Dikeringkan tanpa dijemur di debu luar ruangan, bebas dari bau apek.' },
-    { title: '5. Setrika Uap & Parfum', desc: 'Disetrika dengan uap bertekanan tinggi untuk hasil halus licin tanpa merusak serat kain.' },
-    { title: '6. Pengemasan & Notifikasi', desc: 'Dikemas rapi dalam plastik kedap udara, siap diambil dengan notifikasi WhatsApp.' },
-  ]
+  const reduceMotion = useReducedMotion()
+  const reveal = {
+    initial: { opacity: 0, y: reduceMotion ? 0 : 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
+    transition: { duration: 0.5, ease: 'easeOut' },
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-background text-ink flex flex-col selection:bg-tag selection:text-ink">
       <Navbar />
 
-      {/* Header Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 to-slate-50 py-16 sm:py-24">
-        <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 15 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20 text-xs px-3.5 py-1 font-bold">
-              Mengenal Lebih Dekat
-            </Badge>
-            <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mb-4">
-              Tentang Laundry Kami
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Hadir dengan komitmen memberikan solusi pencucian higienis, cepat, dan transparan bagi keluarga, pekerja, dan para profesional di kota ini.
-            </p>
+      <main className="flex-1">
+        <PageHero
+          kicker="Tentang kami"
+          title="Laundry yang bisa kamu pantau sendiri."
+          desc="Kami berdiri untuk satu hal sederhana: cucianmu diperlakukan dengan bersih, terpisah, dan jujur soal waktunya."
+          aside={
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="rounded-[28px] overflow-hidden aspect-[4/3] lg:aspect-[4/5] ring-8 ring-white/10 shadow-2xl">
+                <img
+                  src={IMG.machines}
+                  alt="Deretan mesin cuci di outlet"
+                  width={900}
+                  height={1100}
+                  fetchPriority="high"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="hidden sm:block absolute -left-8 -bottom-6 w-40 rounded-2xl overflow-hidden ring-4 ring-white shadow-xl rotate-[-5deg]">
+                <img src={IMG.folded} alt="" width={300} height={300} className="w-full aspect-square object-cover" />
+              </div>
+            </div>
+          }
+        />
+
+        {/* Story */}
+        <section className="container mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14">
+          <motion.div {...reveal} className="lg:col-span-5">
+            <SectionHeading kicker="Cerita kami" title="Bersih itu soal kebiasaan, bukan janji." />
           </motion.div>
-        </div>
-      </section>
-
-      {/* Story & Philosophy Section with Side-by-Side Photo Showcase */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Col: Narrative */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-6 space-y-5"
-            >
-              <span className="text-xs font-bold text-primary tracking-wider uppercase">Dedikasi Kebersihan</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Standar Laundry Modern yang Lebih Higienis dan Akuntabel
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Kami memahami bahwa pakaian adalah cerminan rasa percaya diri Anda sehari-hari. Oleh karena itu, <strong>Laundry</strong> didirikan dengan prinsip dasar bahwa setiap helai pakaian harus diperlakukan dengan higienis dan cermat.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Melalui integrasi teknologi sistem pelacakan digital, setiap pelanggan dapat memantau kapan pakaiannya sedang dicuci, dikeringkan, atau siap diambil tanpa rasa khawatir.
-              </p>
-
-              <div className="pt-2">
-                <Link to="/layanan">
-                  <Button className="font-semibold shadow-sm">
-                    Lihat Paket Layanan <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Right Col: Two Aesthetic Overlapping Photos */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-6 relative"
-            >
-              <div className="relative mx-auto max-w-md">
-                <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white">
-                  <img
-                    src="https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?auto=format&fit=crop&w=800&q=80"
-                    alt="Deretan mesin cuci higienis berstandar industri"
-                    width={800}
-                    height={400}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-80 object-cover"
-                  />
-                </div>
-                {/* Overlapping small photo */}
-                <div className="absolute -bottom-8 -left-6 w-52 rounded-2xl overflow-hidden shadow-2xl border-4 border-white hidden sm:block">
-                  <img
-                    src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80"
-                    alt="Handuk bersih tersusun rapi setelah setrika uap"
-                    width={400}
-                    height={200}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-36 object-cover"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4 Pillars Quality Grid */}
-      <section className="py-20 bg-slate-50">
-        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
-              4 Pilar Komitmen Layanan Kami
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Prinsip yang kami pegang teguh dalam setiap cucian pelanggan.
+          <motion.div {...reveal} className="lg:col-span-7 space-y-5 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              Pakaian adalah bagian dari rasa percaya diri sehari-hari. Karena itu setiap helai kami perlakukan dengan
+              cermat, dari saat ditimbang sampai dibungkus.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <motion.div whileHover={shouldReduceMotion ? {} : { y: -5 }} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 text-primary flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">1 Mesin 1 Pelanggan</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Pakaian Anda tidak pernah dicampur dengan cucian orang lain. 100% higienis & aman.
-              </p>
-            </motion.div>
-
-            <motion.div whileHover={shouldReduceMotion ? {} : { y: -5 }} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                <Droplets className="w-6 h-6" />
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Detergen Khusus Serat</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Formula ramah serat kain dengan pewangi grade A yang harum berhari-hari.
-              </p>
-            </motion.div>
-
-            <motion.div whileHover={shouldReduceMotion ? {} : { y: -5 }} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                <Clock className="w-6 h-6" />
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Tepat Waktu & Disiplin</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Estimasi pengerjaan akurat yang dipantau dengan sistem digital otomatis.
-              </p>
-            </motion.div>
-
-            <motion.div whileHover={shouldReduceMotion ? {} : { y: -5 }} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
-                <Award className="w-6 h-6" />
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Garansi 100% Puas</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Cuci ulang tanpa biaya jika hasil cucian tidak harum atau masih kotor.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6 Steps Process Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
-              Tahapan Standar Operasional Kami
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto">
-              Bagaimana pakaian Anda diproses dari awal hingga kembali rapi ke tangan Anda.
+            <p>
+              Setiap titipan dapat nomor nota. Dengan nomor itu kamu bisa melihat kapan cucianmu sedang dicuci,
+              dikeringkan, atau sudah siap diambil, tanpa perlu telepon ke outlet.
             </p>
-          </div>
+            <Link
+              to="/layanan"
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-ink text-white text-base font-bold hover:bg-ink/90 transition-colors"
+            >
+              Lihat layanan dan tarif
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {steps.map((st, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={shouldReduceMotion ? {} : { y: -4 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Card className="h-full border-slate-200 shadow-2xs hover:shadow-md transition-shadow">
-                  <CardContent className="p-5 space-y-2">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary font-black flex items-center justify-center text-sm mb-3 tabular-nums">
-                      {idx + 1}
-                    </div>
-                    <h4 className="font-bold text-slate-900 text-sm">{st.title}</h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">{st.desc}</p>
-                  </CardContent>
-                </Card>
+        {/* Pillars */}
+        <section aria-labelledby="pillars-title" className="bg-sky-50 py-20 sm:py-28">
+          <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+            <motion.div {...reveal}>
+              <SectionHeading id="pillars-title" kicker="Yang kami pegang" title="Empat komitmen di setiap nota" center />
+            </motion.div>
+            <dl className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {PILLARS.map(({ icon: Icon, title, desc, tone }, i) => (
+                <motion.div
+                  key={title}
+                  {...reveal}
+                  transition={{ ...reveal.transition, delay: reduceMotion ? 0 : i * 0.08 }}
+                  className="rounded-3xl bg-white border border-border p-6"
+                >
+                  <span className={`w-12 h-12 rounded-2xl flex items-center justify-center ${tone}`}>
+                    <Icon className="w-6 h-6" />
+                  </span>
+                  <dt className="mt-5 font-display text-lg font-bold text-ink">{title}</dt>
+                  <dd className="mt-1 text-[15px] text-muted-foreground leading-relaxed">{desc}</dd>
+                </motion.div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section aria-labelledby="process-title" className="px-3 sm:px-4 py-16 sm:py-20">
+          <div className="hero-water relative overflow-hidden rounded-[28px] sm:rounded-[36px] py-16 sm:py-24">
+            <Bubbles className="opacity-60" />
+            <div className="relative container mx-auto max-w-6xl px-5 sm:px-8">
+              <motion.div {...reveal}>
+                <SectionHeading
+                  id="process-title"
+                  kicker="Cara kami bekerja"
+                  title="Enam langkah dari kotor sampai wangi"
+                  light
+                />
               </motion.div>
-            ))}
+              <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {STEPS.map(({ icon: Icon, title, desc }, i) => (
+                  <motion.li
+                    key={title}
+                    {...reveal}
+                    transition={{ ...reveal.transition, delay: reduceMotion ? 0 : i * 0.06 }}
+                    className="rounded-3xl bg-white/[0.07] ring-1 ring-white/15 p-6 text-white"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="w-12 h-12 rounded-2xl bg-tag text-ink flex items-center justify-center">
+                        <Icon className="w-6 h-6" />
+                      </span>
+                      <span className="font-display text-4xl font-extrabold text-white/15 tabular-nums">{i + 1}</span>
+                    </div>
+                    <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
+                    <p className="mt-1 text-[15px] text-white/75 leading-relaxed">{desc}</p>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

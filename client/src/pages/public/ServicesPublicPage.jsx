@@ -2,231 +2,284 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
-  Tag,
   Clock,
-  Sparkles,
-  Search,
-  CheckCircle2,
-  HelpCircle,
+  WashingMachine,
   Shirt,
-  ShieldCheck,
+  Layers,
+  MessageCircle,
+  ChevronDown,
   ArrowRight,
-  Flame,
-  Award
+  ClipboardList,
 } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { formatRupiah } from '@/lib/utils'
 import api from '@/services/api'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { PageHero, SectionHeading } from '@/components/layout/PageKit'
 
-const CATEGORY_IMAGES = {
-  all: 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1200&q=80',
-  kiloan: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=1200&q=80',
-  satuan: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1200&q=80',
+const WA_LINK = 'https://wa.me/6281234567890'
+
+const CATEGORIES = [
+  { key: 'all', label: 'Semua', icon: Layers },
+  { key: 'kiloan', label: 'Kiloan', icon: WashingMachine },
+  { key: 'satuan', label: 'Satuan & khusus', icon: Shirt },
+]
+
+const CATEGORY_TONE = {
+  kiloan: 'bg-sky-100 text-sky-800',
+  satuan: 'bg-violet-100 text-violet-800',
+}
+
+const FAQ = [
+  {
+    q: 'Apakah cucian saya dicampur dengan cucian orang lain?',
+    a: 'Tidak. Kami memakai aturan satu mesin untuk satu pelanggan. Setiap nota dicuci dan dikeringkan terpisah.',
+  },
+  {
+    q: 'Berapa berat minimal untuk cucian kiloan?',
+    a: 'Minimal 2 kg. Kalau kurang dari 2 kg, tetap dihitung 2 kg. Timbangan digital kami dikalibrasi berkala dan cucian ditimbang di depan kamu.',
+  },
+  {
+    q: 'Bagaimana kalau hasilnya masih bernoda atau kurang rapi?',
+    a: 'Kami cuci ulang gratis. Sampaikan ke kasir saat pengambilan, atau chat WhatsApp kami paling lambat 1×24 jam setelah cucian diterima.',
+  },
+]
+
+function ServiceCard({ svc }) {
+  return (
+    <div className="h-full flex flex-col rounded-3xl bg-white border border-border p-6 hover:shadow-[0_24px_50px_-28px_rgb(14_42_71/0.45)] hover:-translate-y-1 transition-all duration-300">
+      <div className="flex items-center justify-between gap-3">
+        <span
+          className={`capitalize text-xs font-bold px-2.5 py-1 rounded-md ${CATEGORY_TONE[svc.category] || 'bg-secondary text-ink'}`}
+        >
+          {svc.category}
+        </span>
+        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 tabular-nums">
+          <Clock className="w-3.5 h-3.5" />
+          {svc.estimated_hours} jam
+        </span>
+      </div>
+      <h3 className="mt-5 font-display text-xl font-bold text-ink leading-snug">{svc.name}</h3>
+      <p className="mt-2 text-[15px] text-muted-foreground leading-relaxed flex-1">
+        {svc.description || 'Dicuci higienis dengan detergen berkualitas, lalu dilipat rapi.'}
+      </p>
+      <div className="mt-6 pt-5 border-t border-dashed border-border flex items-baseline justify-between gap-3">
+        <span>
+          <span className="font-display text-2xl font-extrabold text-primary tabular-nums">
+            {formatRupiah(svc.price)}
+          </span>
+          <span className="text-sm text-muted-foreground"> /{svc.unit}</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function FaqItem({ q, a }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="rounded-2xl bg-white border border-border">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-display text-lg font-bold text-ink"
+      >
+        {q}
+        <ChevronDown className={`w-5 h-5 shrink-0 text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <p className="px-6 pb-5 text-muted-foreground leading-relaxed">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
 }
 
 export function ServicesPublicPage() {
-  const shouldReduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion()
   const [services, setServices] = useState([])
   const [activeCategory, setActiveCategory] = useState('all')
-  const [loading, setLoading] = useState(true)
+  const [state, setState] = useState('loading')
 
   useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const res = await api.get('/public/services')
-        setServices(res.data)
-      } catch (err) {
-        console.error('Failed to load services', err)
-      } finally {
-        setLoading(false)
-      }
+    let alive = true
+    api
+      .get('/public/services')
+      .then((res) => {
+        if (!alive) return
+        const list = Array.isArray(res.data) ? res.data : res.data?.data || []
+        setServices(list)
+        setState(list.length ? 'ready' : 'empty')
+      })
+      .catch(() => alive && setState('error'))
+    return () => {
+      alive = false
     }
-    fetchServices()
   }, [])
 
-  const filteredServices = services.filter((s) => {
-    if (activeCategory === 'all') return true
-    return s.category === activeCategory
-  })
+  const countFor = (key) => (key === 'all' ? services.length : services.filter((s) => s.category === key).length)
+  const filtered = services.filter((s) => activeCategory === 'all' || s.category === activeCategory)
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-background text-ink flex flex-col selection:bg-tag selection:text-ink">
       <Navbar />
 
-      {/* Header Banner with Background Image Overlay */}
-      <section className="relative overflow-hidden bg-slate-900 text-white py-20">
-        <div className="absolute inset-0 z-0 opacity-25">
-          <img
-            src={CATEGORY_IMAGES[activeCategory]}
-            alt="Banner Layanan dan Tarif Laundry"
-            width={1200}
-            height={400}
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover transition-opacity duration-700"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent z-0" />
+      <main className="flex-1">
+        <PageHero
+          kicker="Layanan & tarif"
+          title="Pilih paket, harga sudah jelas di depan."
+          desc="Dari pakaian harian kiloan sampai bed cover, gorden, dan sepatu. Semua ditimbang di depan kamu."
+        >
+          <div role="tablist" aria-label="Kategori layanan" className="inline-flex flex-wrap gap-2 rounded-2xl bg-white/10 ring-1 ring-white/20 p-1.5">
+            {CATEGORIES.map(({ key, label, icon: Icon }) => {
+              const active = activeCategory === key
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(key)}
+                  className={`relative inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-bold transition-colors ${
+                    active ? 'text-ink' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="svc-pill"
+                      className="absolute inset-0 rounded-xl bg-tag"
+                      transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  <Icon className="relative w-4 h-4" />
+                  <span className="relative">{label}</span>
+                  {state === 'ready' && (
+                    <span className={`relative text-xs tabular-nums ${active ? 'text-ink/60' : 'text-white/50'}`}>
+                      {countFor(key)}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </PageHero>
 
-        <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge className="mb-4 bg-primary text-white border-0 text-xs px-3.5 py-1 font-bold shadow-md">
-              Daftar Paket & Tarif Resmi
-            </Badge>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
-              Pilihan Paket Layanan Laundry
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Timbangan digital transparan dan harga bersahabat. Dari pakaian harian kiloan hingga perawatan khusus bed cover, gorden, dan sepatu kesayangan.
-            </p>
-
-            {/* Filter Pills with Framer Motion Layout */}
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md p-1.5 rounded-2xl border border-white/20 mt-8">
-              {[
-                { key: 'all', label: `Semua Layanan (${services.length})` },
-                { key: 'kiloan', label: 'Cuci Kiloan' },
-                { key: 'satuan', label: 'Cuci Satuan & Khusus' },
-              ].map((tab) => {
-                const isActive = activeCategory === tab.key
-                return (
-                  <button
-                    key={tab.key}
-                    onClick={() => setActiveCategory(tab.key)}
-                    className={`relative px-5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                      isActive ? 'text-slate-900 font-extrabold' : 'text-white/80 hover:text-white'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activePill"
-                        className="absolute inset-0 bg-white rounded-xl shadow-md"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                )
-              })}
+        <section aria-label="Daftar layanan" className="container mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20">
+          {state === 'loading' && (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5" aria-busy="true">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="rounded-3xl bg-white border border-border p-6 h-64">
+                  <div className="h-6 w-24 rounded bg-secondary animate-pulse" />
+                  <div className="mt-6 h-6 w-2/3 rounded bg-secondary animate-pulse" />
+                  <div className="mt-3 h-4 w-full rounded bg-secondary animate-pulse" />
+                  <div className="mt-2 h-4 w-4/5 rounded bg-secondary animate-pulse" />
+                </div>
+              ))}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Services Grid with AnimatePresence */}
-      <section className="py-16 flex-1">
-        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-          {loading ? (
-            <div className="text-center py-20 text-slate-400">Memuat katalog layanan…</div>
-          ) : (
-            <motion.div
-              layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              <AnimatePresence>
-                {filteredServices.map((svc) => (
-                  <motion.div
-                    key={svc.id}
-                    layout
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-                    animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.25 }}
-                    whileHover={shouldReduceMotion ? {} : { y: -6 }}
-                  >
-                    <Card className="h-full border-slate-200 hover:shadow-xl transition-all flex flex-col justify-between overflow-hidden bg-white">
-                      <CardHeader className="pb-3">
-                        <div className="flex items-center justify-between mb-3">
-                          <Badge variant={svc.category === 'kiloan' ? 'default' : 'secondary'} className="uppercase font-bold text-[10px]">
-                            {svc.category}
-                          </Badge>
-                          <span className="text-xs text-slate-600 font-medium flex items-center bg-slate-100 px-2.5 py-1 rounded-full">
-                            <Clock className="w-3.5 h-3.5 mr-1 text-primary" />
-                            <span className="tabular-nums font-semibold">{svc.estimated_hours}</span>&nbsp;Jam
-                          </span>
-                        </div>
-                        <CardTitle className="text-lg font-bold text-slate-900 leading-snug">
-                          {svc.name}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-4">
-                        <p className="text-xs text-slate-600 leading-relaxed min-h-[44px]">
-                          {svc.description || 'Pencucian higienis dengan detergen berkualitas dan pelipatan rapi.'}
-                        </p>
-
-                        <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between">
-                          <div>
-                            <span className="text-2xl font-black text-primary tabular-nums">{formatRupiah(svc.price)}</span>
-                            <span className="text-xs text-slate-500 font-medium">&nbsp;/ {svc.unit}</span>
-                          </div>
-                          <Link to="/track">
-                            <Button variant="ghost" size="sm" className="text-xs text-primary font-bold hover:bg-blue-50">
-                              Lacak Nota →
-                            </Button>
-                          </Link>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
           )}
-        </div>
-      </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
-              Pertanyaan Seputar Layanan
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Informasi penting seputar proses pencucian dan standar kami.
-            </p>
+          {(state === 'error' || state === 'empty') && (
+            <div className="max-w-lg mx-auto text-center rounded-3xl bg-white border border-border px-6 py-12">
+              <span className="mx-auto w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                <ClipboardList className="w-7 h-7" />
+              </span>
+              <p className="mt-4 font-display text-xl font-bold text-ink">Daftar layanan belum bisa ditampilkan</p>
+              <p className="mt-1 text-muted-foreground">
+                Tanyakan paket dan harga langsung ke outlet lewat WhatsApp, atau muat ulang halaman ini.
+              </p>
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Tanya harga di WhatsApp
+              </a>
+            </div>
+          )}
+
+          {state === 'ready' && (
+            <>
+              {filtered.length === 0 ? (
+                <p className="text-center text-muted-foreground py-12">
+                  Belum ada layanan di kategori ini. Coba pilih kategori lain.
+                </p>
+              ) : (
+                <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <AnimatePresence mode="popLayout">
+                    {filtered.map((svc) => (
+                      <motion.div
+                        key={svc.id}
+                        layout
+                        initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ServiceCard svc={svc} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              )}
+            </>
+          )}
+        </section>
+
+        <section aria-labelledby="faq-title" className="bg-sky-50 py-16 sm:py-24">
+          <div className="container mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                id="faq-title"
+                kicker="Sering ditanyakan"
+                title="Sebelum kamu titip cucian"
+                desc="Masih ada yang belum jelas? Chat outlet, kami balas di jam buka."
+              />
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-ink text-white font-bold hover:bg-ink/90 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Tanya di WhatsApp
+              </a>
+            </div>
+            <div className="lg:col-span-7 space-y-3">
+              {FAQ.map((f) => (
+                <FaqItem key={f.q} {...f} />
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="space-y-4 text-xs sm:text-sm">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <h4 className="font-bold text-slate-900 flex items-center">
-                <HelpCircle className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                Apakah pakaian saya akan dicampur dengan cucian orang lain?
-              </h4>
-              <p className="text-slate-600 pl-6 leading-relaxed">
-                <strong>Sama sekali tidak!</strong> Kami menerapkan aturan ketat <em>1 mesin 1 pelanggan</em>. Setiap nota cucian dicuci dan dikeringkan secara terpisah untuk menjamin kebersihan dan kehigienisan maksimal.
-              </p>
+        <section className="px-4 sm:px-6 py-16 sm:py-20">
+          <div className="container mx-auto max-w-6xl claim-tag pl-16 pr-6 sm:pl-20 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold">Sudah titip cucian?</h2>
+              <p className="mt-2 text-lg text-ink/75">Cek tahapnya pakai nomor nota atau nomor HP.</p>
             </div>
-
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <h4 className="font-bold text-slate-900 flex items-center">
-                <HelpCircle className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                Berapa minimal berat untuk cucian kiloan?
-              </h4>
-              <p className="text-slate-600 pl-6 leading-relaxed">
-                Minimal berat cucian kiloan adalah 2&nbsp;kg. Jika cucian kurang dari 2&nbsp;kg, tetap akan dihitung tarif 2&nbsp;kg. Timbangan kami selalu menggunakan timbangan digital presisi yang dikalibrasi berkala.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <h4 className="font-bold text-slate-900 flex items-center">
-                <HelpCircle className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                Bagaimana jika hasil cucian masih bernoda atau kurang rapi?
-              </h4>
-              <p className="text-slate-600 pl-6 leading-relaxed">
-                Kami memberikan <strong>Garansi Cuci Ulang Gratis 100%</strong>. Cukup informasikan kepada kasir saat pengambilan atau hubungi admin WhatsApp kami maksimal 1×24&nbsp;jam setelah cucian diterima.
-              </p>
-            </div>
+            <Link
+              to="/track"
+              className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-ink text-white font-bold hover:bg-ink/90 transition-colors shrink-0"
+            >
+              Lacak cucian
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>
