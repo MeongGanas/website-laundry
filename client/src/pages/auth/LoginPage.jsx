@@ -93,7 +93,7 @@ export function LoginPage() {
               <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-md">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span>Laundry</span>
+              <span>Eve Laundry</span>
             </Link>
             <p className="text-xs text-slate-300">Sistem Manajemen & Kasir Outlet</p>
           </div>
@@ -114,7 +114,7 @@ export function LoginPage() {
               </div>
             </div>
             <div className="pt-4 text-[11px] text-slate-400">
-              © {new Date().getFullYear()} Laundry Management.
+              © {new Date().getFullYear()} Eve Laundry.
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@ export function LoginPage() {
               <div className="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
-              <span className="font-extrabold text-xl text-slate-900">Laundry</span>
+              <span className="font-extrabold text-xl text-slate-900">Eve Laundry</span>
             </div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
               Masuk ke Panel Staff

@@ -4,8 +4,9 @@ import { MapPin, Clock, MessageCircle, Send, CheckCircle2, Phone, Truck } from '
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { PageHero } from '@/components/layout/PageKit'
+import { BRAND, waLink } from '@/lib/brand'
 
-const WA_NUMBER = '6281234567890'
+const WA_NUMBER = BRAND.waNumber
 
 const HOURS = [
   { label: 'Senin sampai Sabtu', time: '07.00 – 21.00', days: [1, 2, 3, 4, 5, 6] },
@@ -28,7 +29,7 @@ export function ContactPage() {
     if (!message.trim()) return
 
     const waText = [
-      `*PESAN DARI WEBSITE LAUNDRY*`,
+      `*PESAN DARI WEBSITE EVE LAUNDRY*`,
       `------------------------------------------`,
       `Nama: *${name.trim() || 'Pelanggan'}*`,
       `No. HP: *${phone.trim() || '-'}*`,
@@ -64,7 +65,7 @@ export function ContactPage() {
         >
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href={`https://wa.me/${WA_NUMBER}?text=Halo%20admin%20Laundry,%20saya%20mau%20bertanya%20seputar%20layanan`}
+              href={waLink('Halo admin Eve Laundry, saya mau bertanya seputar layanan')}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-tag text-ink font-bold hover:brightness-95 transition"
@@ -73,11 +74,11 @@ export function ContactPage() {
               Chat di WhatsApp
             </a>
             <a
-              href="tel:081234567890"
+              href={`tel:${BRAND.phoneTel}`}
               className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white/10 ring-1 ring-white/25 text-white font-bold hover:bg-white/20 transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4" />
-              0812-3456-7890
+              {BRAND.phoneDisplay}
             </a>
           </div>
         </PageHero>
@@ -103,13 +104,16 @@ export function ContactPage() {
                   <MapPin className="w-6 h-6" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold text-ink">Outlet pusat</h2>
-                  <p className="mt-1 text-[15px] text-ink">
-                    Jl. Melati No. 12, Kelurahan Sukamaju, Kecamatan Kota Baru
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Patokan: seberang Minimarket Melati, samping apotek.
-                  </p>
+                  <h2 className="font-display text-lg font-bold text-ink">Alamat outlet</h2>
+                  <p className="mt-1 text-[15px] text-ink">{BRAND.address}</p>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND.name} ${BRAND.address}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4"
+                  >
+                    Buka di Google Maps
+                  </a>
                 </div>
               </div>
             </div>
@@ -150,7 +154,7 @@ export function ContactPage() {
               <div>
                 <h2 className="font-display text-lg font-bold">Antar-jemput</h2>
                 <p className="mt-1 text-[15px] text-white/75">
-                  Tersedia di sekitar Pusat Kota. Atur jadwalnya lewat WhatsApp.
+                  Tersedia di sekitar Raya Menganti, Surabaya. Atur jadwalnya lewat WhatsApp.
                 </p>
               </div>
             </div>

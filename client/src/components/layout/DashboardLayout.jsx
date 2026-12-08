@@ -104,7 +104,7 @@ export function DashboardLayout() {
                             <Sparkles className="w-4 h-4 text-white" />
                         </div>
                         <span className="text-slate-900 font-extrabold text-xl">
-                            Laundry
+                            Eve Laundry
                         </span>
                     </Link>
                 </div>

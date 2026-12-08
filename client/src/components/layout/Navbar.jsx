@@ -7,30 +7,24 @@ import {
   X,
   LogIn,
   ChevronRight,
-  WashingMachine,
   Phone,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
+import { BRAND } from '@/lib/brand'
 
 export function BrandMark({ inverted = false }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <span
-        className={`relative w-9 h-9 rounded-[11px] flex items-center justify-center ${
-          inverted ? 'bg-white text-ink' : 'bg-ink text-white'
-        }`}
-      >
-        <WashingMachine className="w-5 h-5" strokeWidth={2.2} />
-        <span className={`absolute -top-1 -right-1 w-3 h-3 rounded-full bg-tagring-2 ${inverted ? 'ring-ink' : 'ring-background'}`} />
-      </span>
-      <span
-        className={`font-display font-extrabold text-[22px] tracking-tight leading-none ${
-          inverted ? 'text-white' : 'text-ink'
-        }`}
-      >
-        Laundry
-      </span>
+    <span
+      className={`inline-flex items-center ${inverted ? 'bg-white rounded-xl px-3 py-2' : ''}`}
+    >
+      <img
+        src={BRAND.logo}
+        alt={BRAND.name}
+        width={160}
+        height={120}
+        className={inverted ? 'h-14 w-auto' : 'h-12 w-auto'}
+      />
     </span>
   )
 }
@@ -89,7 +83,7 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto max-w-6xl flex h-16 items-center justify-between px-4 sm:px-6">
-        <Link to="/" aria-label="Laundry, ke beranda" className="rounded-lg shrink-0">
+        <Link to="/" aria-label="Eve Laundry, ke beranda" className="rounded-lg shrink-0">
           <BrandMark />
         </Link>
 
@@ -212,7 +206,7 @@ export function Navbar() {
 
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <a
-                  href="tel:081234567890"
+                  href={`tel:${BRAND.phoneTel}`}
                   className="flex items-center justify-center gap-2 h-11 rounded-lg border border-border text-sm font-semibold text-ink"
                 >
                   <Phone className="w-4 h-4" />

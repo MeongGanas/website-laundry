@@ -57,7 +57,7 @@ export function PageHero({ kicker, title, desc, children, aside }) {
 
     return (
         <section className="px-3 sm:px-4 pt-2">
-            <div className="hero-water relative overflow-hidden rounded-[28px] sm:rounded-[36px] [--hole:#0a3d62]">
+            <div className="hero-water relative overflow-hidden rounded-[28px] sm:rounded-[36px] [--hole:#064c8d]">
                 <Bubbles />
                 <div
                     className={`relative container mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 ${

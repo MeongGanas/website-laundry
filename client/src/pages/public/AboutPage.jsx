@@ -55,7 +55,7 @@ export function AboutPage() {
       <main className="flex-1">
         <PageHero
           kicker="Tentang kami"
-          title="Laundry yang bisa kamu pantau sendiri."
+          title="Eve Laundry, cucian yang bisa kamu pantau sendiri."
           desc="Kami berdiri untuk satu hal sederhana: cucianmu diperlakukan dengan bersih, terpisah, dan jujur soal waktunya."
           aside={
             <div className="relative mx-auto max-w-md lg:max-w-none">

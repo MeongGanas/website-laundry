@@ -2,6 +2,7 @@ import React from 'react'
 import { Printer, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatRupiah, formatDate, formatWhatsAppPhone } from '@/lib/utils'
+import { BRAND } from '@/lib/brand'
 
 export function ThermalReceipt({ order, onClose }) {
   if (!order) return null
@@ -82,9 +83,9 @@ export function ThermalReceipt({ order, onClose }) {
         </head>
         <body>
           <div class="center">
-            <div style="font-size: 16px; font-weight: bold; letter-spacing: 1px;">LAUNDRY</div>
-            <div style="font-size: 10px;">Jl. Melati No. 12, Kota</div>
-            <div style="font-size: 10px;">Telp/WA: 0812-3456-7890</div>
+            <div style="font-size: 16px; font-weight: bold; letter-spacing: 1px;">EVE LAUNDRY</div>
+            <div style="font-size: 10px;">${BRAND.address}</div>
+            <div style="font-size: 10px;">Telp/WA: ${BRAND.phoneDisplay}</div>
           </div>
 
           <div class="dashed"></div>
@@ -174,10 +175,10 @@ export function ThermalReceipt({ order, onClose }) {
       : ''
 
     const lines = [
-      `*LAUNDRY - NOTA TRANSAKSI*`,
+      `*EVE LAUNDRY - NOTA TRANSAKSI*`,
       `------------------------------------------`,
       `Halo Kak *${order.customer?.name || 'Pelanggan'}*,`,
-      `Terima kasih telah mempercayakan cucian Anda di *Laundry*.`,
+      `Terima kasih telah mempercayakan cucian Anda di *Eve Laundry*.`,
       ``,
       `*Detail Pesanan:*`,
       `- No. Nota: *${order.invoice_number}*`,
@@ -191,7 +192,8 @@ export function ThermalReceipt({ order, onClose }) {
       trackUrl,
       ``,
       `------------------------------------------`,
-      `_Laundry - Bersih, Wangi, & Rapi._`
+      `_Eve Laundry - fresh clothes everyday._`,
+      `${BRAND.address} | WA ${BRAND.phoneDisplay}`
     ].filter(Boolean).join('\n')
 
     // Clean any accidental non-breaking space (0xA0, 0x202F) and variation selectors (0xFE00 - 0xFE0F)
@@ -228,9 +230,9 @@ export function ThermalReceipt({ order, onClose }) {
       >
         {/* Header */}
         <div className="text-center pb-2 border-b border-dashed border-slate-400">
-          <h2 className="text-base font-bold tracking-wider">LAUNDRY</h2>
-          <p className="text-[10px] text-slate-600">Jl. Melati No. 12, Kota</p>
-          <p className="text-[10px] text-slate-600">Telp/WA: 0812-3456-7890</p>
+          <h2 className="text-base font-bold tracking-wider">EVE LAUNDRY</h2>
+          <p className="text-[10px] text-slate-600">{BRAND.address}</p>
+          <p className="text-[10px] text-slate-600">Telp/WA: {BRAND.phoneDisplay}</p>
         </div>
 
         {/* Info */}

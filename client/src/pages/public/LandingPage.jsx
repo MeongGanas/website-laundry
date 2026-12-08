@@ -24,8 +24,9 @@ import api from "@/services/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Bubbles, SectionHeading } from "@/components/layout/PageKit";
+import { BRAND, waLink } from "@/lib/brand";
 
-const WA_LINK = "https://wa.me/6281234567890";
+const WA_LINK = waLink();
 const DEMO_INVOICES = ["TRX-20261007-0001", "TRX-20261007-0002"];
 
 const IMG = {
@@ -152,7 +153,7 @@ function HeroVisual({ reduceMotion }) {
                     fetchPriority="high"
                     className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06243b]/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04345f]/70 via-transparent to-transparent" />
             </div>
 
             {/* Small photo of the finished result */}
@@ -182,7 +183,7 @@ function HeroVisual({ reduceMotion }) {
                             key={step.label}
                             className="h-1.5 rounded-full"
                             initial={{ backgroundColor: "hsl(200 30% 90%)" }}
-                            animate={{ backgroundColor: i < 3 ? "hsl(197 82% 36%)" : "hsl(200 30% 90%)" }}
+                            animate={{ backgroundColor: i < 3 ? "hsl(209 85% 38%)" : "hsl(200 30% 90%)" }}
                             transition={reduceMotion ? { duration: 0 } : { delay: 0.9 + i * 0.25, duration: 0.3 }}
                         />
                     ))}
@@ -336,7 +337,7 @@ export function LandingPage() {
             <main className="flex-1">
                 {/* Hero */}
                 <section className="px-3 sm:px-4 pt-2">
-                    <div className="hero-water relative overflow-hidden rounded-[28px] sm:rounded-[36px] [--hole:#0a3d62]">
+                    <div className="hero-water relative overflow-hidden rounded-[28px] sm:rounded-[36px] [--hole:#064c8d]">
                         <Bubbles />
                         <div className="relative container mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
                             <div className="lg:col-span-7">
@@ -540,7 +541,7 @@ export function LandingPage() {
                                         decoding="async"
                                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#06243b]/85 via-[#06243b]/20 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#04345f]/85 via-[#04345f]/20 to-transparent" />
                                     <figcaption className="absolute left-0 right-0 bottom-0 p-6 sm:p-7 text-white">
                                         <span className={`block font-display font-extrabold ${c.big ? "text-3xl" : "text-2xl"}`}>
                                             {c.title}
@@ -617,7 +618,7 @@ export function LandingPage() {
                                 Cucian numpuk? Kami jemput ke rumah.
                             </h2>
                             <p className="mt-3 text-lg text-ink/75 max-w-md">
-                                Chat outlet untuk atur jadwal antar-jemput di sekitar Pusat Kota.
+                                Chat outlet untuk atur jadwal antar-jemput di sekitar Raya Menganti, Surabaya.
                             </p>
                             <div className="mt-7 flex flex-col sm:flex-row gap-3">
                                 <a
