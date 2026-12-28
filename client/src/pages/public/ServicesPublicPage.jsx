@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { LazyMotion, domMax, m as motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   Clock,
   WashingMachine,
@@ -11,7 +11,7 @@ import {
   ArrowRight,
   ClipboardList,
 } from 'lucide-react'
-import { formatRupiah } from '@/lib/utils'
+import { formatRupiah } from '@/lib/format'
 import api from '@/services/api'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -106,7 +106,16 @@ function FaqItem({ q, a }) {
   )
 }
 
+// Layout animations (category pill, card grid) need the full feature set, only on this page.
 export function ServicesPublicPage() {
+  return (
+    <LazyMotion features={domMax}>
+      <ServicesContent />
+    </LazyMotion>
+  )
+}
+
+function ServicesContent() {
   const reduceMotion = useReducedMotion()
   const [services, setServices] = useState([])
   const [activeCategory, setActiveCategory] = useState('all')

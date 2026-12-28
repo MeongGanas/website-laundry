@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ThermalReceipt } from '@/components/receipt/ThermalReceipt';
-import { formatRupiah, formatDate } from '@/lib/utils';
+import { formatRupiah, formatDate } from '@/lib/format';
 import api from '@/services/api';
 
 export function DashboardPage() {

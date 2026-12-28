@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import {
   ShieldCheck,
   Clock,
@@ -20,7 +20,7 @@ import { PageHero, SectionHeading, Bubbles } from '@/components/layout/PageKit'
 
 const IMG = {
   machines: 'https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?auto=format&fit=crop&w=900&q=80',
-  folded: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=500&q=80',
+  folded: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=320&h=320&q=80',
 }
 
 const PILLARS = [
@@ -70,7 +70,7 @@ export function AboutPage() {
                 />
               </div>
               <div className="hidden sm:block absolute -left-8 -bottom-6 w-40 rounded-2xl overflow-hidden ring-4 ring-white shadow-xl rotate-[-5deg]">
-                <img src={IMG.folded} alt="" width={300} height={300} className="w-full aspect-square object-cover" />
+                <img src={IMG.folded} alt="" width={300} height={300} loading="lazy" className="w-full aspect-square object-cover" />
               </div>
             </div>
           }
@@ -106,9 +106,9 @@ export function AboutPage() {
             <motion.div {...reveal}>
               <SectionHeading id="pillars-title" kicker="Yang kami pegang" title="Empat komitmen di setiap nota" center />
             </motion.div>
-            <dl className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PILLARS.map(({ icon: Icon, title, desc, tone }, i) => (
-                <motion.div
+                <motion.li
                   key={title}
                   {...reveal}
                   transition={{ ...reveal.transition, delay: reduceMotion ? 0 : i * 0.08 }}
@@ -117,11 +117,11 @@ export function AboutPage() {
                   <span className={`w-12 h-12 rounded-2xl flex items-center justify-center ${tone}`}>
                     <Icon className="w-6 h-6" />
                   </span>
-                  <dt className="mt-5 font-display text-lg font-bold text-ink">{title}</dt>
-                  <dd className="mt-1 text-[15px] text-muted-foreground leading-relaxed">{desc}</dd>
-                </motion.div>
+                  <div className="mt-5 font-display text-lg font-bold text-ink">{title}</div>
+                  <div className="mt-1 text-[15px] text-muted-foreground leading-relaxed">{desc}</div>
+                </motion.li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
 

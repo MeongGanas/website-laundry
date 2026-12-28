@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ThermalReceipt } from '@/components/receipt/ThermalReceipt';
-import { formatRupiah } from '@/lib/utils';
+import { formatRupiah } from '@/lib/format';
 import api from '@/services/api';
 
 const PERFUMES = ['Lavender', 'Akasia', 'Ocean Fresh', 'Snappy', 'Sakura', 'Tanpa Parfum'];

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import {
     Search,
     ShieldCheck,
@@ -19,7 +19,7 @@ import {
     MapPin,
     Truck,
 } from "lucide-react";
-import { formatRupiah } from "@/lib/utils";
+import { formatRupiah } from "@/lib/format";
 import api from "@/services/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -30,11 +30,16 @@ const WA_LINK = waLink();
 const DEMO_INVOICES = ["TRX-20261007-0001", "TRX-20261007-0002"];
 
 const IMG = {
-    hero: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1000&q=80",
     folded: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=900&q=80",
     bedding: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80",
     shoes: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80",
 };
+
+// The hero frame is 4:5, so ask for that crop instead of a landscape photo that gets cut off.
+const heroSrc = (w) =>
+    `https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=${w}&h=${w * 1.25}&q=80`;
+const FOLDED_THUMB =
+    "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=300&h=300&q=80";
 
 // Same stages the tracking page and the cashier board use.
 const JOURNEY = [
@@ -146,7 +151,9 @@ function HeroVisual({ reduceMotion }) {
         <div className="relative mx-auto max-w-md lg:max-w-none">
             <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] ring-8 ring-white/10 shadow-2xl">
                 <img
-                    src={IMG.hero}
+                    src={heroSrc(800)}
+                    srcSet={[480, 640, 800].map((w) => `${heroSrc(w)} ${w}w`).join(", ")}
+                    sizes="(min-width: 640px) 448px, calc(100vw - 64px)"
                     alt="Deretan mesin cuci di outlet laundry"
                     width={1000}
                     height={1250}
@@ -158,7 +165,7 @@ function HeroVisual({ reduceMotion }) {
 
             {/* Small photo of the finished result */}
             <div className="hidden sm:block absolute -left-10 top-10 w-36 rounded-2xl overflow-hidden ring-4 ring-white shadow-xl rotate-[-6deg]">
-                <img src={IMG.folded} alt="" width={300} height={300} className="w-full aspect-square object-cover" />
+                <img src={FOLDED_THUMB} alt="" width={300} height={300} loading="lazy" className="w-full aspect-square object-cover" />
             </div>
 
             {/* Sample nota card */}
@@ -472,19 +479,19 @@ export function LandingPage() {
                                 title="Harga jelas, hasil terjamin"
                                 desc="Cucian ditimbang di depan kamu, dan harga di nota sama persis dengan yang tertulis di sini."
                             />
-                            <dl className="mt-10 space-y-5">
+                            <ul className="mt-10 space-y-5">
                                 {PROMISES.map(({ icon: Icon, title, desc, tone }) => (
-                                    <div key={title} className="flex gap-4">
+                                    <li key={title} className="flex gap-4">
                                         <span className={`w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center ${tone}`}>
                                             <Icon className="w-5 h-5" />
                                         </span>
                                         <div>
-                                            <dt className="font-display font-bold text-ink">{title}</dt>
-                                            <dd className="text-[15px] text-muted-foreground leading-relaxed">{desc}</dd>
+                                            <div className="font-display font-bold text-ink">{title}</div>
+                                            <div className="text-[15px] text-muted-foreground leading-relaxed">{desc}</div>
                                         </div>
-                                    </div>
+                                    </li>
                                 ))}
-                            </dl>
+                            </ul>
                         </motion.div>
 
                         <motion.div

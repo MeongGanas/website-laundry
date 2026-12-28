@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://website-laundry-omega.vercel.app/sitemap.xml

@@ -22,18 +22,21 @@ class DashboardController extends Controller
 
         // 2. Order counts
         $ordersToday = Order::whereDate('created_at', $today)->count();
-        $activeOrders = Order::whereNotIn('status', ['completed', 'cancelled'])->count();
-        $readyOrders = Order::where('status', 'ready')->count();
+        // Satu query GROUP BY untuk semua hitungan per status
+        $statusCounts = Order::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $countFor = fn (string $status) => (int) ($statusCounts[$status] ?? 0);
+        $activeOrders = (int) $statusCounts->except(['completed', 'cancelled'])->sum();
+        $readyOrders = $countFor('ready');
         $totalCustomers = Customer::count();
 
         // 3. Breakdown status for Kanban / Charts
         $statusBreakdown = [
-            'pending' => Order::where('status', 'pending')->count(),
-            'washing' => Order::where('status', 'washing')->count(),
-            'drying' => Order::where('status', 'drying')->count(),
-            'ironing' => Order::where('status', 'ironing')->count(),
-            'ready' => Order::where('status', 'ready')->count(),
-            'completed' => Order::where('status', 'completed')->count(),
+            'pending' => $countFor('pending'),
+            'washing' => $countFor('washing'),
+            'drying' => $countFor('drying'),
+            'ironing' => $countFor('ironing'),
+            'ready' => $countFor('ready'),
+            'completed' => $countFor('completed'),
         ];
 
         // 4. Recent Orders

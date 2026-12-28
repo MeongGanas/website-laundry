@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import {
     Search,
     CheckCircle2,
@@ -15,7 +15,7 @@ import {
     ArrowRight,
     Receipt,
 } from "lucide-react";
-import { formatRupiah, formatDate } from "@/lib/utils";
+import { formatRupiah, formatDate } from "@/lib/format";
 import api from "@/services/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";

@@ -1,6 +1,6 @@
 import { Printer, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { formatRupiah, formatDate, formatWhatsAppPhone } from '@/lib/utils';
+import { formatRupiah, formatDate, formatWhatsAppPhone } from '@/lib/format';
 import { BRAND } from '@/lib/brand';
 
 export function ThermalReceipt({ order, onClose }) {

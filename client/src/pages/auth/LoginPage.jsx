@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Sparkles, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -73,7 +73,7 @@ export function LoginPage() {
               alt="Interior outlet laundry modern"
               width={800}
               height={800}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover opacity-35"
             />

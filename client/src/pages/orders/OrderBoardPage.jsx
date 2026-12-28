@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ThermalReceipt } from '@/components/receipt/ThermalReceipt';
-import { formatRupiah } from '@/lib/utils';
+import { formatRupiah } from '@/lib/format';
 import api from '@/services/api';
 
 const COLUMNS = [
@@ -217,7 +217,7 @@ export function OrderBoardPage() {
                     colOrders.map((order) => (
                       <div
                         key={order.id}
-                        className="bg-white p-3.5 rounded-2xl shadow-xs hover:shadow-md transition-shadow space-y-2.5"
+                        className="bg-white p-3.5 rounded-2xl shadow-xs hover:shadow-md transition-shadow space-y-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_230px]"
                       >
                         {/* Card Header: Invoice & Payment */}
                         <div className="flex justify-between items-start gap-1">
