@@ -1,111 +1,151 @@
-import React, { useState, useEffect } from 'react'
-import {
-  Layers,
-  Search,
-  Filter,
-  CheckCircle2,
-  Clock,
-  Shirt,
-  Sparkles,
-  ArrowRight,
-  Printer,
-  DollarSign,
-  AlertCircle
-} from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { ThermalReceipt } from '@/components/receipt/ThermalReceipt'
-import { formatRupiah, formatDate } from '@/lib/utils'
-import api from '@/services/api'
+import { useState, useEffect, useRef } from 'react';
+import { Layers, Search, CheckCircle2, ArrowRight, Printer } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { ThermalReceipt } from '@/components/receipt/ThermalReceipt';
+import { formatRupiah } from '@/lib/utils';
+import api from '@/services/api';
 
 const COLUMNS = [
-  { key: 'pending', label: '📥 Baru Masuk', color: 'bg-amber-100/70 text-amber-900', next: 'washing', nextLabel: 'Mulai Cuci' },
-  { key: 'washing', label: '🧼 Sedang Dicuci', color: 'bg-blue-100/70 text-blue-900', next: 'drying', nextLabel: 'Keringkan' },
-  { key: 'drying', label: '☀️ Pengeringan', color: 'bg-orange-100/70 text-orange-900', next: 'ironing', nextLabel: 'Setrika & Pack' },
-  { key: 'ironing', label: '♨️ Disetrika', color: 'bg-purple-100/70 text-purple-900', next: 'ready', nextLabel: 'Siap Diambil' },
-  { key: 'ready', label: '📦 Siap Diambil', color: 'bg-emerald-100/70 text-emerald-900', next: 'completed', nextLabel: 'Ambil & Selesai' },
-  { key: 'completed', label: '✅ Selesai / Diambil', color: 'bg-slate-200/80 text-slate-800', next: null, nextLabel: null },
-]
+  {
+    key: 'pending',
+    label: '📥 Baru Masuk',
+    color: 'bg-amber-100/70 text-amber-900',
+    next: 'washing',
+    nextLabel: 'Mulai Cuci',
+  },
+  {
+    key: 'washing',
+    label: '🧼 Sedang Dicuci',
+    color: 'bg-blue-100/70 text-blue-900',
+    next: 'drying',
+    nextLabel: 'Keringkan',
+  },
+  {
+    key: 'drying',
+    label: '☀️ Pengeringan',
+    color: 'bg-orange-100/70 text-orange-900',
+    next: 'ironing',
+    nextLabel: 'Setrika & Pack',
+  },
+  {
+    key: 'ironing',
+    label: '♨️ Disetrika',
+    color: 'bg-purple-100/70 text-purple-900',
+    next: 'ready',
+    nextLabel: 'Siap Diambil',
+  },
+  {
+    key: 'ready',
+    label: '📦 Siap Diambil',
+    color: 'bg-emerald-100/70 text-emerald-900',
+    next: 'completed',
+    nextLabel: 'Ambil & Selesai',
+  },
+  {
+    key: 'completed',
+    label: '✅ Selesai / Diambil',
+    color: 'bg-slate-200/80 text-slate-800',
+    next: null,
+    nextLabel: null,
+  },
+];
 
 export function OrderBoardPage() {
-  const [orders, setOrders] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [selectedOrder, setSelectedOrder] = useState(null)
-  const [receiptOpen, setReceiptOpen] = useState(false)
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [receiptOpen, setReceiptOpen] = useState(false);
 
   // Payment settle dialog
-  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
-  const [pendingPaymentOrder, setPendingPaymentOrder] = useState(null)
-  const [settleMethod, setSettleMethod] = useState('cash')
+  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
+  const [pendingPaymentOrder, setPendingPaymentOrder] = useState(null);
+  const [settleMethod, setSettleMethod] = useState('cash');
+  const [settling, setSettling] = useState(false);
+  const settlingRef = useRef(false); // state belum berubah saat klik ganda yang sangat cepat
 
   const fetchOrders = async () => {
     try {
-      const res = await api.get('/orders?all=true')
-      setOrders(res.data)
+      const res = await api.get('/orders?all=true');
+      setOrders(res.data);
     } catch (err) {
-      console.error('Failed to load orders', err)
+      console.error('Failed to load orders', err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchOrders()
-  }, [])
+    fetchOrders();
+  }, []);
 
   // Advance status
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      await api.patch(`/orders/${orderId}/status`, { status: newStatus })
-      fetchOrders()
+      await api.patch(`/orders/${orderId}/status`, { status: newStatus });
+      fetchOrders();
     } catch (err) {
-      console.error('Failed to update status', err)
+      console.error('Failed to update status', err);
+      alert(err.response?.data?.message || 'Gagal mengubah status pesanan. Coba lagi.');
     }
-  }
+  };
 
   // Handle pickup with payment check
   const handlePickup = (order) => {
     if (order.payment_status === 'unpaid') {
-      setPendingPaymentOrder(order)
-      setPaymentDialogOpen(true)
+      setPendingPaymentOrder(order);
+      setPaymentDialogOpen(true);
     } else {
-      handleUpdateStatus(order.id, 'completed')
+      handleUpdateStatus(order.id, 'completed');
     }
-  }
+  };
 
   // Settle payment and complete
   const handleSettleAndComplete = async () => {
-    if (!pendingPaymentOrder) return
+    if (!pendingPaymentOrder || settlingRef.current) return;
+    settlingRef.current = true;
+    setSettling(true);
+    let paid = false;
     try {
       // 1. Catat pembayaran
       await api.post(`/orders/${pendingPaymentOrder.id}/payments`, {
         amount: pendingPaymentOrder.total_amount - pendingPaymentOrder.paid_amount,
         payment_method: settleMethod,
         notes: 'Pelunasan saat pengambilan pakaian',
-      })
+      });
+      paid = true;
       // 2. Ubah status ke completed
-      await api.patch(`/orders/${pendingPaymentOrder.id}/status`, { status: 'completed' })
-      setPaymentDialogOpen(false)
-      fetchOrders()
+      await api.patch(`/orders/${pendingPaymentOrder.id}/status`, { status: 'completed' });
+      setPaymentDialogOpen(false);
     } catch (err) {
-      console.error('Payment error', err)
+      console.error('Payment error', err);
+      if (paid) {
+        // Pembayaran sudah tercatat: tutup dialog supaya tidak ditagih dua kali
+        setPaymentDialogOpen(false);
+        alert('Pembayaran sudah tercatat, tapi status belum berubah. Klik tombol ambil sekali lagi.');
+      } else {
+        alert(err.response?.data?.message || 'Pembayaran GAGAL dicatat. Coba lagi.');
+      }
+    } finally {
+      await fetchOrders();
+      settlingRef.current = false;
+      setSettling(false);
     }
-  }
+  };
 
   // Filtered orders
   const filteredOrders = orders.filter((o) => {
-    if (!search.trim()) return true
-    const s = search.toLowerCase()
+    if (!search.trim()) return true;
+    const s = search.toLowerCase();
     return (
       o.invoice_number?.toLowerCase().includes(s) ||
       o.customer?.name?.toLowerCase().includes(s) ||
       o.customer?.phone?.includes(s)
-    )
-  })
+    );
+  });
 
   return (
     <div className="space-y-6">
@@ -122,13 +162,16 @@ export function OrderBoardPage() {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Alur pengerjaan cucian 6 tahapan secara berurutan. Geser ke kanan untuk melihat status tahapan cucian berikutnya.
+            Alur pengerjaan cucian 6 tahapan secara berurutan. Geser ke kanan untuk melihat status
+            tahapan cucian berikutnya.
           </p>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <div className="relative w-full sm:w-72">
-            <label htmlFor="board-search" className="sr-only">Filter invoice atau pelanggan</label>
+            <label htmlFor="board-search" className="sr-only">
+              Filter invoice atau pelanggan
+            </label>
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input
               id="board-search"
@@ -147,7 +190,7 @@ export function OrderBoardPage() {
       ) : (
         <div className="flex gap-4 items-start overflow-x-auto pb-6 pt-1 px-1 -mx-1 custom-scrollbar">
           {COLUMNS.map((col) => {
-            const colOrders = filteredOrders.filter((o) => o.status === col.key)
+            const colOrders = filteredOrders.filter((o) => o.status === col.key);
 
             return (
               <div
@@ -155,7 +198,9 @@ export function OrderBoardPage() {
                 className="flex flex-col w-[290px] sm:w-[310px] shrink-0 bg-slate-100/70 p-3.5 rounded-2xl min-h-[550px] shadow-2xs"
               >
                 {/* Column Header */}
-                <div className={`flex justify-between items-center mb-3 ${col.color} px-3 py-2 rounded-xl font-bold text-xs shadow-2xs`}>
+                <div
+                  className={`flex justify-between items-center mb-3 ${col.color} px-3 py-2 rounded-xl font-bold text-xs shadow-2xs`}
+                >
                   <span>{col.label}</span>
                   <span className="bg-white/90 px-2 py-0.5 rounded-full text-[11px] shadow-2xs tabular-nums font-semibold text-slate-800">
                     {colOrders.length}
@@ -179,7 +224,10 @@ export function OrderBoardPage() {
                           <span className="font-mono text-xs font-bold text-slate-900 tabular-nums">
                             {order.invoice_number}
                           </span>
-                          <Badge variant={order.payment_status === 'paid' ? 'paid' : 'unpaid'} className="text-[9px] py-0 font-bold uppercase">
+                          <Badge
+                            variant={order.payment_status === 'paid' ? 'paid' : 'unpaid'}
+                            className="text-[9px] py-0 font-bold uppercase"
+                          >
                             {order.payment_status === 'paid' ? 'Lunas' : 'Belum Bayar'}
                           </Badge>
                         </div>
@@ -199,7 +247,10 @@ export function OrderBoardPage() {
                           {order.items?.map((item, idx) => (
                             <div key={idx} className="flex justify-between">
                               <span className="truncate pr-1">{item.service?.name}</span>
-                              <span className="font-medium"><span className="tabular-nums font-semibold">{item.quantity}</span> {item.service?.unit}</span>
+                              <span className="font-medium">
+                                <span className="tabular-nums font-semibold">{item.quantity}</span>{' '}
+                                {item.service?.unit}
+                              </span>
                             </div>
                           ))}
                           {order.perfume && (
@@ -217,8 +268,8 @@ export function OrderBoardPage() {
                           <button
                             type="button"
                             onClick={() => {
-                              setSelectedOrder(order)
-                              setReceiptOpen(true)
+                              setSelectedOrder(order);
+                              setReceiptOpen(true);
                             }}
                             className="text-[11px] text-slate-500 hover:text-slate-900 flex items-center"
                           >
@@ -236,7 +287,9 @@ export function OrderBoardPage() {
                                 className="w-full h-8 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
-                                {order.payment_status === 'unpaid' ? 'Pelunasan & Ambil' : 'Serahkan Cucian'}
+                                {order.payment_status === 'unpaid'
+                                  ? 'Pelunasan & Ambil'
+                                  : 'Serahkan Cucian'}
                               </Button>
                             ) : (
                               <Button
@@ -256,7 +309,7 @@ export function OrderBoardPage() {
                   )}
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       )}
@@ -273,7 +326,8 @@ export function OrderBoardPage() {
                 <div className="font-bold">Nota #{pendingPaymentOrder.invoice_number}</div>
                 <div>Pelanggan: {pendingPaymentOrder.customer?.name}</div>
                 <div className="text-sm font-extrabold pt-1 tabular-nums">
-                  Tagihan Belum Lunas: {formatRupiah(pendingPaymentOrder.total_amount - pendingPaymentOrder.paid_amount)}
+                  Tagihan Belum Lunas:{' '}
+                  {formatRupiah(pendingPaymentOrder.total_amount - pendingPaymentOrder.paid_amount)}
                 </div>
               </div>
 
@@ -299,9 +353,10 @@ export function OrderBoardPage() {
 
               <Button
                 onClick={handleSettleAndComplete}
+                disabled={settling}
                 className="w-full font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
               >
-                Terima Pembayaran & Selesaikan Order
+                {settling ? 'Menyimpan…' : 'Terima Pembayaran & Selesaikan Order'}
               </Button>
             </div>
           )}
@@ -318,6 +373,5 @@ export function OrderBoardPage() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
-

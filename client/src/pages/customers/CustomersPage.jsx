@@ -1,95 +1,95 @@
-import React, { useState, useEffect } from 'react'
-import { Users, Search, Plus, Edit2, Trash2, Phone, MapPin, AlertCircle } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { formatWhatsAppPhone } from '@/lib/utils'
-import api from '@/services/api'
+import { useState, useEffect } from 'react';
+import { Users, Search, Plus, Edit2, Trash2, Phone } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { formatWhatsAppPhone } from '@/lib/utils';
+import api from '@/services/api';
 
 export function CustomersPage() {
-  const [customers, setCustomers] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
+  const [customers, setCustomers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
 
   // Form Modal state
-  const [modalOpen, setModalOpen] = useState(false)
-  const [editingCustomer, setEditingCustomer] = useState(null)
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [address, setAddress] = useState('')
-  const [notes, setNotes] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState(null)
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingCustomer, setEditingCustomer] = useState(null);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [notes, setNotes] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
 
   const fetchCustomers = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
-      const res = await api.get(`/customers?search=${encodeURIComponent(search)}`)
-      setCustomers(res.data.data || [])
+      const res = await api.get(`/customers?search=${encodeURIComponent(search)}`);
+      setCustomers(res.data.data || []);
     } catch (err) {
-      console.error('Failed to load customers', err)
+      console.error('Failed to load customers', err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      fetchCustomers()
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [search])
+      fetchCustomers();
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const handleOpenModal = (cust = null) => {
-    setError(null)
+    setError(null);
     if (cust) {
-      setEditingCustomer(cust)
-      setName(cust.name)
-      setPhone(cust.phone)
-      setAddress(cust.address || '')
-      setNotes(cust.notes || '')
+      setEditingCustomer(cust);
+      setName(cust.name);
+      setPhone(cust.phone);
+      setAddress(cust.address || '');
+      setNotes(cust.notes || '');
     } else {
-      setEditingCustomer(null)
-      setName('')
-      setPhone('')
-      setAddress('')
-      setNotes('')
+      setEditingCustomer(null);
+      setName('');
+      setPhone('');
+      setAddress('');
+      setNotes('');
     }
-    setModalOpen(true)
-  }
+    setModalOpen(true);
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setSaving(true)
-    setError(null)
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
 
     try {
-      const payload = { name, phone, address, notes }
+      const payload = { name, phone, address, notes };
       if (editingCustomer) {
-        await api.put(`/customers/${editingCustomer.id}`, payload)
+        await api.put(`/customers/${editingCustomer.id}`, payload);
       } else {
-        await api.post('/customers', payload)
+        await api.post('/customers', payload);
       }
-      setModalOpen(false)
-      fetchCustomers()
+      setModalOpen(false);
+      fetchCustomers();
     } catch (err) {
-      setError(err.response?.data?.message || 'Gagal menyimpan data pelanggan.')
+      setError(err.response?.data?.message || 'Gagal menyimpan data pelanggan.');
     } finally {
-      setSaving(false)
+      setSaving(false);
     }
-  }
+  };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Yakin ingin menghapus pelanggan ini?')) return
+    if (!window.confirm('Yakin ingin menghapus pelanggan ini?')) return;
     try {
-      await api.delete(`/customers/${id}`)
-      fetchCustomers()
+      await api.delete(`/customers/${id}`);
+      fetchCustomers();
     } catch (err) {
-      alert('Gagal menghapus data pelanggan.')
+      alert(err.response?.data?.message || 'Gagal menghapus data pelanggan.');
     }
-  }
+  };
 
   return (
     <div className="space-y-6">
@@ -164,7 +164,9 @@ export function CustomersPage() {
                         </a>
                       </td>
                       <td className="p-4 text-slate-600 max-w-xs truncate">{c.address || '-'}</td>
-                      <td className="p-4 text-slate-500 italic max-w-xs truncate">{c.notes || '-'}</td>
+                      <td className="p-4 text-slate-500 italic max-w-xs truncate">
+                        {c.notes || '-'}
+                      </td>
                       <td className="p-4 text-center font-bold text-primary tabular-nums">
                         {c.orders_count || 0}
                       </td>
@@ -206,15 +208,13 @@ export function CustomersPage() {
             </DialogTitle>
           </DialogHeader>
 
-          {error && (
-            <div className="p-3 bg-rose-50 text-rose-700 text-xs rounded-xl">
-              {error}
-            </div>
-          )}
+          {error && <div className="p-3 bg-rose-50 text-rose-700 text-xs rounded-xl">{error}</div>}
 
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
-              <Label htmlFor="cust-name" className="text-xs">Nama Lengkap *</Label>
+              <Label htmlFor="cust-name" className="text-xs">
+                Nama Lengkap *
+              </Label>
               <Input
                 id="cust-name"
                 value={name}
@@ -226,7 +226,9 @@ export function CustomersPage() {
             </div>
 
             <div>
-              <Label htmlFor="cust-phone" className="text-xs">Nomor WhatsApp / HP *</Label>
+              <Label htmlFor="cust-phone" className="text-xs">
+                Nomor WhatsApp / HP *
+              </Label>
               <Input
                 id="cust-phone"
                 type="tel"
@@ -240,7 +242,9 @@ export function CustomersPage() {
             </div>
 
             <div>
-              <Label htmlFor="cust-address" className="text-xs">Alamat Domisili</Label>
+              <Label htmlFor="cust-address" className="text-xs">
+                Alamat Domisili
+              </Label>
               <Input
                 id="cust-address"
                 value={address}
@@ -250,7 +254,9 @@ export function CustomersPage() {
             </div>
 
             <div>
-              <Label htmlFor="cust-notes" className="text-xs">Catatan Khusus</Label>
+              <Label htmlFor="cust-notes" className="text-xs">
+                Catatan Khusus
+              </Label>
               <Input
                 id="cust-notes"
                 value={notes}
@@ -267,6 +273,5 @@ export function CustomersPage() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
-

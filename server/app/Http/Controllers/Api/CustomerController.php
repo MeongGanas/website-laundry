@@ -72,6 +72,14 @@ class CustomerController extends Controller
     public function destroy($id)
     {
         $customer = Customer::findOrFail($id);
+
+        // Foreign key memakai cascade: menghapus pelanggan ikut menghapus pesanan dan pembayarannya
+        if ($customer->orders()->exists()) {
+            return response()->json([
+                'message' => 'Pelanggan ini punya riwayat pesanan, jadi tidak bisa dihapus.',
+            ], 409);
+        }
+
         $customer->delete();
 
         return response()->json([

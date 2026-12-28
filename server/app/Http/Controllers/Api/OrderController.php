@@ -222,8 +222,6 @@ class OrderController extends Controller
 
     public function addPayment(Request $request, $id)
     {
-        $order = Order::findOrFail($id);
-
         $request->validate([
             'amount' => 'required|numeric|min:1',
             'payment_method' => 'required|in:cash,transfer,qris',
@@ -231,7 +229,14 @@ class OrderController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        return DB::transaction(function () use ($request, $order) {
+        return DB::transaction(function () use ($request, $id) {
+            // Kunci baris pesanan supaya dua permintaan bersamaan tidak mencatat pelunasan dobel
+            $order = Order::lockForUpdate()->findOrFail($id);
+
+            if ($order->payment_status === 'paid') {
+                return response()->json(['message' => 'Pesanan ini sudah lunas.'], 409);
+            }
+
             $payment = Payment::create([
                 'order_id' => $order->id,
                 'user_id' => $request->user() ? $request->user()->id : null,

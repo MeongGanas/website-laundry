@@ -1,37 +1,28 @@
-import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AuthProvider, useAuth } from '@/context/AuthContext'
-import { DashboardLayout } from '@/components/layout/DashboardLayout'
-import { LandingPage } from '@/pages/public/LandingPage'
-import { ServicesPublicPage } from '@/pages/public/ServicesPublicPage'
-import { AboutPage } from '@/pages/public/AboutPage'
-import { ContactPage } from '@/pages/public/ContactPage'
-import { TrackOrderPage } from '@/pages/public/TrackOrderPage'
-import { LoginPage } from '@/pages/auth/LoginPage'
-import { DashboardPage } from '@/pages/dashboard/DashboardPage'
-import { PosPage } from '@/pages/pos/PosPage'
-import { OrderBoardPage } from '@/pages/orders/OrderBoardPage'
-import { CustomersPage } from '@/pages/customers/CustomersPage'
-import { ServicesPage } from '@/pages/services/ServicesPage'
-import { getAuthToken } from '@/lib/cookies'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { LandingPage } from '@/pages/public/LandingPage';
+import { ServicesPublicPage } from '@/pages/public/ServicesPublicPage';
+import { AboutPage } from '@/pages/public/AboutPage';
+import { ContactPage } from '@/pages/public/ContactPage';
+import { TrackOrderPage } from '@/pages/public/TrackOrderPage';
+import { LoginPage } from '@/pages/auth/LoginPage';
+import { DashboardPage } from '@/pages/dashboard/DashboardPage';
+import { PosPage } from '@/pages/pos/PosPage';
+import { OrderBoardPage } from '@/pages/orders/OrderBoardPage';
+import { CustomersPage } from '@/pages/customers/CustomersPage';
+import { ServicesPage } from '@/pages/services/ServicesPage';
+import { getAuthToken } from '@/lib/cookies';
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading } = useAuth()
-  const hasToken = isAuthenticated || Boolean(getAuthToken())
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-400 text-sm">
-        Memverifikasi sesi pengguna...
-      </div>
-    )
-  }
+  const { isAuthenticated } = useAuth();
+  const hasToken = isAuthenticated || Boolean(getAuthToken());
 
   if (!hasToken) {
-    return <Navigate to="/login" replace />
+    return <Navigate to="/login" replace />;
   }
 
-  return children
+  return children;
 }
 
 export function App() {
@@ -69,7 +60,7 @@ export function App() {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
+export default App;

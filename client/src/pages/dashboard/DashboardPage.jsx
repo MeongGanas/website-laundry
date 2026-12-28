@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   DollarSign,
   ShoppingCart,
@@ -8,46 +8,43 @@ import {
   TrendingUp,
   ArrowRight,
   Printer,
-  Sparkles,
-  Layers,
-  Shirt
-} from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { ThermalReceipt } from '@/components/receipt/ThermalReceipt'
-import { formatRupiah, formatDate } from '@/lib/utils'
-import api from '@/services/api'
+} from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { ThermalReceipt } from '@/components/receipt/ThermalReceipt';
+import { formatRupiah, formatDate } from '@/lib/utils';
+import api from '@/services/api';
 
 export function DashboardPage() {
-  const [stats, setStats] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [selectedOrder, setSelectedOrder] = useState(null)
-  const [receiptOpen, setReceiptOpen] = useState(false)
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [receiptOpen, setReceiptOpen] = useState(false);
 
   const fetchDashboard = async () => {
     try {
-      const res = await api.get('/dashboard')
-      setStats(res.data)
+      const res = await api.get('/dashboard');
+      setStats(res.data);
     } catch (err) {
-      console.error('Failed to load dashboard stats', err)
+      console.error('Failed to load dashboard stats', err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchDashboard()
-  }, [])
+    fetchDashboard();
+  }, []);
 
   const handleOpenReceipt = (order) => {
-    setSelectedOrder(order)
-    setReceiptOpen(true)
-  }
+    setSelectedOrder(order);
+    setReceiptOpen(true);
+  };
 
   if (loading) {
-    return <div className="p-8 text-center text-slate-400">Memuat data dashboard...</div>
+    return <div className="p-8 text-center text-slate-400">Memuat data dashboard...</div>;
   }
 
   return (
@@ -64,8 +61,7 @@ export function DashboardPage() {
         </div>
         <Link to="/admin/pos">
           <Button className="font-semibold shadow-xs">
-            <ShoppingCart className="w-4 h-4 mr-2" />
-            + Buat Order Kasir Baru
+            <ShoppingCart className="w-4 h-4 mr-2" />+ Buat Order Kasir Baru
           </Button>
         </Link>
       </div>
@@ -85,7 +81,9 @@ export function DashboardPage() {
             <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
               {formatRupiah(stats?.income_today)}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">Kas masuk dari transaksi lunas hari ini</p>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Kas masuk dari transaksi lunas hari ini
+            </p>
           </CardContent>
         </Card>
 
@@ -117,9 +115,12 @@ export function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.active_orders} <span className="text-xs font-normal text-slate-500">Nota</span>
+              {stats?.active_orders}{' '}
+              <span className="text-xs font-normal text-slate-500">Nota</span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">Sedang dicuci, dikeringkan, atau disetrika</p>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Sedang dicuci, dikeringkan, atau disetrika
+            </p>
           </CardContent>
         </Card>
 
@@ -136,7 +137,9 @@ export function DashboardPage() {
             <div className="text-2xl font-extrabold text-purple-700 tabular-nums">
               {stats?.ready_orders} <span className="text-xs font-normal text-slate-500">Nota</span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">Sudah rapi & menunggu pelanggan datang</p>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Sudah rapi & menunggu pelanggan datang
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -148,7 +151,10 @@ export function DashboardPage() {
             <CardTitle className="text-sm font-bold text-slate-900">
               Status Pipa Alur Cucian Aktif
             </CardTitle>
-            <Link to="/admin/orders" className="text-xs text-primary font-semibold hover:underline flex items-center">
+            <Link
+              to="/admin/orders"
+              className="text-xs text-primary font-semibold hover:underline flex items-center"
+            >
               Buka Papan Antrian <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </Link>
           </div>
@@ -157,32 +163,44 @@ export function DashboardPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="p-3 rounded-2xl bg-amber-50/80 text-center">
               <div className="text-xs text-amber-700 font-semibold mb-1">Baru Masuk</div>
-              <div className="text-2xl font-extrabold text-amber-900 tabular-nums">{stats?.status_breakdown?.pending || 0}</div>
+              <div className="text-2xl font-extrabold text-amber-900 tabular-nums">
+                {stats?.status_breakdown?.pending || 0}
+              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-blue-50/80 text-center">
               <div className="text-xs text-blue-700 font-semibold mb-1">Sedang Dicuci</div>
-              <div className="text-2xl font-extrabold text-blue-900 tabular-nums">{stats?.status_breakdown?.washing || 0}</div>
+              <div className="text-2xl font-extrabold text-blue-900 tabular-nums">
+                {stats?.status_breakdown?.washing || 0}
+              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-orange-50/80 text-center">
               <div className="text-xs text-orange-700 font-semibold mb-1">Pengeringan</div>
-              <div className="text-2xl font-extrabold text-orange-900 tabular-nums">{stats?.status_breakdown?.drying || 0}</div>
+              <div className="text-2xl font-extrabold text-orange-900 tabular-nums">
+                {stats?.status_breakdown?.drying || 0}
+              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-purple-50/80 text-center">
               <div className="text-xs text-purple-700 font-semibold mb-1">Disetrika</div>
-              <div className="text-2xl font-extrabold text-purple-900 tabular-nums">{stats?.status_breakdown?.ironing || 0}</div>
+              <div className="text-2xl font-extrabold text-purple-900 tabular-nums">
+                {stats?.status_breakdown?.ironing || 0}
+              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-emerald-50/80 text-center">
               <div className="text-xs text-emerald-700 font-semibold mb-1">Siap Diambil</div>
-              <div className="text-2xl font-extrabold text-emerald-900 tabular-nums">{stats?.status_breakdown?.ready || 0}</div>
+              <div className="text-2xl font-extrabold text-emerald-900 tabular-nums">
+                {stats?.status_breakdown?.ready || 0}
+              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-slate-100 text-center">
               <div className="text-xs text-slate-600 font-semibold mb-1">Selesai</div>
-              <div className="text-2xl font-extrabold text-slate-800 tabular-nums">{stats?.status_breakdown?.completed || 0}</div>
+              <div className="text-2xl font-extrabold text-slate-800 tabular-nums">
+                {stats?.status_breakdown?.completed || 0}
+              </div>
             </div>
           </div>
         </CardContent>
@@ -195,7 +213,11 @@ export function DashboardPage() {
             Transaksi Pesanan Terbaru
           </CardTitle>
           <Link to="/admin/orders">
-            <Button variant="ghost" size="sm" className="text-xs bg-slate-100 hover:bg-slate-200 font-semibold">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-xs bg-slate-100 hover:bg-slate-200 font-semibold"
+            >
               Lihat Semua Transaksi
             </Button>
           </Link>
@@ -222,7 +244,9 @@ export function DashboardPage() {
                     </td>
                     <td className="p-4">
                       <div className="font-semibold text-slate-800">{ord.customer?.name}</div>
-                      <div className="text-[10px] text-slate-400 tabular-nums">{ord.customer?.phone}</div>
+                      <div className="text-[10px] text-slate-400 tabular-nums">
+                        {ord.customer?.phone}
+                      </div>
                     </td>
                     <td className="p-4">
                       <Badge variant={ord.status} className="uppercase text-[10px] font-bold">
@@ -230,7 +254,10 @@ export function DashboardPage() {
                       </Badge>
                     </td>
                     <td className="p-4">
-                      <Badge variant={ord.payment_status === 'paid' ? 'paid' : 'unpaid'} className="uppercase text-[10px] font-bold">
+                      <Badge
+                        variant={ord.payment_status === 'paid' ? 'paid' : 'unpaid'}
+                        className="uppercase text-[10px] font-bold"
+                      >
                         {ord.payment_status === 'paid' ? 'Lunas' : 'Belum Bayar'}
                       </Badge>
                     </td>
@@ -269,6 +296,5 @@ export function DashboardPage() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
-

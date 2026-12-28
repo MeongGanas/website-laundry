@@ -16,7 +16,7 @@ import api from '@/services/api'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { PageHero, SectionHeading } from '@/components/layout/PageKit'
-import { BRAND, waLink } from '@/lib/brand'
+import { waLink } from '@/lib/brand'
 
 const WA_LINK = waLink()
 

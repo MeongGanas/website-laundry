@@ -1,7 +1,7 @@
-import Cookies from 'js-cookie'
+import Cookies from 'js-cookie';
 
-const TOKEN_KEY = 'laundry_token'
-const USER_KEY = 'laundry_user'
+const TOKEN_KEY = 'laundry_token';
+const USER_KEY = 'laundry_user';
 
 /**
  * Default Cookie options:
@@ -15,49 +15,48 @@ const COOKIE_OPTIONS = {
   path: '/',
   sameSite: 'lax',
   secure: typeof window !== 'undefined' && window.location.protocol === 'https:',
-}
+};
 
 export const getAuthToken = () => {
-  return Cookies.get(TOKEN_KEY) || null
-}
+  return Cookies.get(TOKEN_KEY) || null;
+};
 
 export const setAuthToken = (token) => {
   if (token) {
-    Cookies.set(TOKEN_KEY, token, COOKIE_OPTIONS)
+    Cookies.set(TOKEN_KEY, token, COOKIE_OPTIONS);
   }
-}
+};
 
 export const removeAuthToken = () => {
-  Cookies.remove(TOKEN_KEY, { path: '/' })
-}
+  Cookies.remove(TOKEN_KEY, { path: '/' });
+};
 
 export const getAuthUser = () => {
-  const raw = Cookies.get(USER_KEY)
-  if (!raw) return null
+  const raw = Cookies.get(USER_KEY);
+  if (!raw) return null;
   try {
-    return JSON.parse(raw)
+    return JSON.parse(raw);
   } catch {
-    return null
+    return null;
   }
-}
+};
 
 export const setAuthUser = (user) => {
   if (user) {
-    Cookies.set(USER_KEY, JSON.stringify(user), COOKIE_OPTIONS)
+    Cookies.set(USER_KEY, JSON.stringify(user), COOKIE_OPTIONS);
   }
-}
+};
 
 export const removeAuthUser = () => {
-  Cookies.remove(USER_KEY, { path: '/' })
-}
+  Cookies.remove(USER_KEY, { path: '/' });
+};
 
 export const clearAuthCookies = () => {
-  removeAuthToken()
-  removeAuthUser()
+  removeAuthToken();
+  removeAuthUser();
   // Clean up any legacy localStorage tokens if present
   try {
-    localStorage.removeItem(TOKEN_KEY)
-    localStorage.removeItem(USER_KEY)
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
   } catch (_) {}
-}
-
+};

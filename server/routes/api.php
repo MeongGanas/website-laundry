@@ -13,7 +13,7 @@ use App\Http\Controllers\Api\DashboardController;
 | Public Routes (Bisa diakses tanpa login)
 |--------------------------------------------------------------------------
 */
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 Route::get('/track/{query}', [PublicTrackingController::class, 'track']);
 Route::get('/public/services', [ServiceController::class, 'index']);
 

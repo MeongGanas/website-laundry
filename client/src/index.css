@@ -1,213 +1,235 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-    --background: 200 33% 97%;
-    --foreground: 211 57% 14%;
+  --background: 200 33% 97%;
+  --foreground: 211 57% 14%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 211 57% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 211 57% 14%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 211 57% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 211 57% 14%;
 
-    --primary: 209 92% 29%;
-    --primary-foreground: 0 0% 100%;
+  --primary: 209 92% 29%;
+  --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 30% 93%;
-    --secondary-foreground: 211 57% 14%;
+  --secondary: 200 30% 93%;
+  --secondary-foreground: 211 57% 14%;
 
-    --muted: 200 30% 93%;
-    --muted-foreground: 210 14% 40%;
+  --muted: 200 30% 93%;
+  --muted-foreground: 210 14% 40%;
 
-    --accent: 200 30% 93%;
-    --accent-foreground: 211 57% 14%;
+  --accent: 200 30% 93%;
+  --accent-foreground: 211 57% 14%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
 
-    --border: 203 25% 86%;
-    --input: 203 25% 82%;
-    --ring: 209 92% 29%;
+  --border: 203 25% 86%;
+  --input: 203 25% 82%;
+  --ring: 209 92% 29%;
 
-    --radius: 0.625rem;
+  --radius: 0.625rem;
 
-    /* Brand: laundry claim-tag yellow + deep ink */
-    --tag: 45 100% 62%;
-    --tag-foreground: 211 57% 14%;
-    --ink: 211 57% 14%;
+  /* Brand: laundry claim-tag yellow + deep ink */
+  --tag: 45 100% 62%;
+  --tag-foreground: 211 57% 14%;
+  --ink: 211 57% 14%;
 }
 
 @theme {
-    --color-border: hsl(var(--border));
-    --color-input: hsl(var(--input));
-    --color-ring: hsl(var(--ring));
-    --color-background: hsl(var(--background));
-    --color-foreground: hsl(var(--foreground));
-    --color-primary: hsl(var(--primary));
-    --color-primary-foreground: hsl(var(--primary-foreground));
-    --color-secondary: hsl(var(--secondary));
-    --color-secondary-foreground: hsl(var(--secondary-foreground));
-    --color-destructive: hsl(var(--destructive));
-    --color-destructive-foreground: hsl(var(--destructive-foreground));
-    --color-muted: hsl(var(--muted));
-    --color-muted-foreground: hsl(var(--muted-foreground));
-    --color-accent: hsl(var(--accent));
-    --color-accent-foreground: hsl(var(--accent-foreground));
-    --color-popover: hsl(var(--popover));
-    --color-popover-foreground: hsl(var(--popover-foreground));
-    --color-card: hsl(var(--card));
-    --color-card-foreground: hsl(var(--card-foreground));
-    --color-tag: hsl(var(--tag));
-    --color-tag-foreground: hsl(var(--tag-foreground));
-    --color-ink: hsl(var(--ink));
-    --font-sans: "Figtree", "Segoe UI", Roboto, sans-serif;
-    --font-display: "Bricolage Grotesque", "Figtree", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-tag: hsl(var(--tag));
+  --color-tag-foreground: hsl(var(--tag-foreground));
+  --color-ink: hsl(var(--ink));
+  --font-sans: 'Figtree', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 
 body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 p {
-    text-wrap: pretty;
+  text-wrap: pretty;
 }
 
 :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Laundry claim tag: punched hole + perforated tear line */
 .claim-tag {
-    position: relative;
-    background: hsl(var(--tag));
-    color: hsl(var(--tag-foreground));
-    border-radius: 14px;
+  position: relative;
+  background: hsl(var(--tag));
+  color: hsl(var(--tag-foreground));
+  border-radius: 14px;
 }
 .claim-tag::before {
-    content: "";
-    position: absolute;
-    left: 22px;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    margin-top: -7px;
-    border-radius: 9999px;
-    background: var(--hole, hsl(var(--background)));
-    box-shadow: inset 0 1px 2px rgb(16 36 58 / 0.35);
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: var(--hole, hsl(var(--background)));
+  box-shadow: inset 0 1px 2px rgb(16 36 58 / 0.35);
 }
 
 /* Deep "rinse water" surface used by the hero and testimonials */
 .hero-water {
-    background:
-        radial-gradient(60% 80% at 85% 10%, rgb(56 189 248 / 0.35), transparent 60%),
-        radial-gradient(50% 70% at 0% 100%, rgb(14 165 233 / 0.25), transparent 60%),
-        linear-gradient(160deg, #0a5aa6 0%, #064c8d 45%, #04345f 100%);
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgb(56 189 248 / 0.35), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgb(14 165 233 / 0.25), transparent 60%),
+    linear-gradient(160deg, #0a5aa6 0%, #064c8d 45%, #04345f 100%);
 }
 
 /* Soap bubbles */
 .bubble {
-    position: absolute;
-    border-radius: 9999px;
-    background:
-        radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.55) 0 8%, transparent 9%),
-        radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.02) 55%, rgb(186 230 253 / 0.18) 72%, rgb(255 255 255 / 0.35) 100%);
-    box-shadow: inset -6px -8px 18px rgb(125 211 252 / 0.18);
-    animation: bubble-float 9s ease-in-out infinite;
+  position: absolute;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.55) 0 8%, transparent 9%),
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(255 255 255 / 0.02) 55%,
+      rgb(186 230 253 / 0.18) 72%,
+      rgb(255 255 255 / 0.35) 100%
+    );
+  box-shadow: inset -6px -8px 18px rgb(125 211 252 / 0.18);
+  animation: bubble-float 9s ease-in-out infinite;
 }
 @keyframes bubble-float {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(6px, -18px, 0); }
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -18px, 0);
+  }
 }
 
 /* Endless scent strip */
 .marquee {
-    animation: marquee 28s linear infinite;
+  animation: marquee 28s linear infinite;
 }
 @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-    .bubble, .marquee { animation: none; }
+  .bubble,
+  .marquee {
+    animation: none;
+  }
 }
 
 .price-leader {
-    flex: 1;
-    min-width: 1.5rem;
-    border-bottom: 2px dotted hsl(var(--border));
-    transform: translateY(-0.3em);
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted hsl(var(--border));
+  transform: translateY(-0.3em);
 }
 
 /* Print thermal receipt 58mm / 80mm */
 @media print {
-    @page {
-        size: auto;
-        margin: 2mm;
-    }
-    html, body {
-        background: #fff !important;
-        color: #000 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-    body * {
-        visibility: hidden;
-    }
-    #printable-receipt,
-    #printable-receipt * {
-        visibility: visible;
-        color: #000 !important;
-    }
-    #printable-receipt {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 80mm;
-        margin: 0 auto;
-        padding: 4mm 2mm;
-        box-shadow: none !important;
-        border: none !important;
-    }
+  @page {
+    size: auto;
+    margin: 2mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+    color: #000 !important;
+  }
+  #printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 4mm 2mm;
+    box-shadow: none !important;
+    border: none !important;
+  }
 }
 
 /* Custom scrollbar utility for kanban board & tables */
 .custom-scrollbar::-webkit-scrollbar {
-    height: 8px;
-    width: 8px;
+  height: 8px;
+  width: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f1f5f9;
-    border-radius: 9999px;
+  background: #f1f5f9;
+  border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 9999px;
+  background: #cbd5e1;
+  border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+  background: #94a3b8;
 }

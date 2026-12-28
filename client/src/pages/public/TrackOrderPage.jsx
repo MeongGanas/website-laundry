@@ -20,7 +20,7 @@ import api from "@/services/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageKit";
-import { BRAND, waLink } from "@/lib/brand";
+import { waLink } from "@/lib/brand";
 
 const WA_LINK = waLink();
 const DEMO_INVOICES = ["TRX-20261007-0001", "TRX-20261007-0002"];

@@ -1,23 +1,13 @@
-import React, { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import {
-  Search,
-  UserCheck,
-  Menu,
-  X,
-  LogIn,
-  ChevronRight,
-  Phone,
-} from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '@/context/AuthContext'
-import { BRAND } from '@/lib/brand'
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Search, UserCheck, Menu, X, LogIn, ChevronRight, Phone } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '@/context/AuthContext';
+import { BRAND } from '@/lib/brand';
 
 export function BrandMark({ inverted = false }) {
   return (
-    <span
-      className={`inline-flex items-center ${inverted ? 'bg-white rounded-xl px-3 py-2' : ''}`}
-    >
+    <span className={`inline-flex items-center ${inverted ? 'bg-white rounded-xl px-3 py-2' : ''}`}>
       <img
         src={BRAND.logo}
         alt={BRAND.name}
@@ -26,7 +16,7 @@ export function BrandMark({ inverted = false }) {
         className={inverted ? 'h-14 w-auto' : 'h-12 w-auto'}
       />
     </span>
-  )
+  );
 }
 
 const navLinks = [
@@ -34,45 +24,45 @@ const navLinks = [
   { name: 'Layanan & tarif', path: '/layanan' },
   { name: 'Tentang kami', path: '/tentang' },
   { name: 'Kontak', path: '/kontak' },
-]
+];
 
 export function Navbar() {
-  const location = useLocation()
-  const { isAuthenticated, user } = useAuth()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const location = useLocation();
+  const { isAuthenticated, user } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const panelLabel = user?.role === 'admin' ? 'Owner' : 'Kasir'
-  const isTrack = location.pathname === '/track'
+  const panelLabel = user?.role === 'admin' ? 'Owner' : 'Kasir';
+  const isTrack = location.pathname === '/track';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false)
-    }
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
     const handleResize = () => {
-      if (window.innerWidth >= 1024) setMobileMenuOpen(false)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('resize', handleResize)
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = ''
-    }
-  }, [mobileMenuOpen])
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -90,7 +80,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1 text-[15px]">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.path
+            const isActive = location.pathname === link.path;
             return (
               <Link
                 key={link.path}
@@ -105,7 +95,7 @@ export function Navbar() {
                   <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-[3px] rounded-full bg-tag" />
                 )}
               </Link>
-            )
+            );
           })}
         </nav>
 
@@ -182,7 +172,7 @@ export function Navbar() {
             >
               <ul className="divide-y divide-border">
                 {[...navLinks, { name: 'Lacak cucian', path: '/track' }].map((link) => {
-                  const isActive = location.pathname === link.path
+                  const isActive = location.pathname === link.path;
                   return (
                     <li key={link.path}>
                       <Link
@@ -200,7 +190,7 @@ export function Navbar() {
                         <ChevronRight className="w-4 h-4 text-muted-foreground" />
                       </Link>
                     </li>
-                  )
+                  );
                 })}
               </ul>
 
@@ -217,7 +207,11 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 h-11 rounded-lg bg-secondary text-sm font-semibold text-ink"
                 >
-                  {isAuthenticated ? <UserCheck className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
+                  {isAuthenticated ? (
+                    <UserCheck className="w-4 h-4" />
+                  ) : (
+                    <LogIn className="w-4 h-4" />
+                  )}
                   {isAuthenticated ? `Panel ${panelLabel}` : 'Masuk staf'}
                 </Link>
               </div>
@@ -226,5 +220,5 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </header>
-  )
+  );
 }

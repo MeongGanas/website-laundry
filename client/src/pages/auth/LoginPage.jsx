@@ -1,69 +1,61 @@
-import React, { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import {
-  Sparkles,
-  Lock,
-  Mail,
-  ArrowRight,
-  ShieldCheck,
-  AlertCircle,
-  CheckCircle2,
-  Shirt
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
-import { useAuth } from '@/context/AuthContext'
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Sparkles, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useAuth } from '@/context/AuthContext';
 
 export function LoginPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const { login } = useAuth()
-  const navigate = useNavigate()
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError(null)
-    setLoading(true)
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
 
     try {
-      await login(email, password)
-      navigate('/admin/dashboard', { replace: true })
+      await login(email, password);
+      navigate('/admin/dashboard', { replace: true });
     } catch (err) {
-      console.error('Login error', err)
+      console.error('Login error', err);
       if (err.response?.data?.message) {
-        setError(err.response.data.message)
+        setError(err.response.data.message);
       } else {
-        setError('Login gagal. Periksa kembali email dan password Anda atau pastikan Docker berjalan.')
+        setError(
+          'Login gagal. Periksa kembali email dan password Anda atau pastikan Docker berjalan.',
+        );
       }
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleQuickLogin = async (role) => {
-    const demoEmail = role === 'admin' ? 'admin@laundry.com' : 'kasir@laundry.com'
-    const demoPassword = 'password'
-    setEmail(demoEmail)
-    setPassword(demoPassword)
-    setError(null)
-    setLoading(true)
+    const demoEmail = role === 'admin' ? 'admin@laundry.com' : 'kasir@laundry.com';
+    const demoPassword = 'password';
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError(null);
+    setLoading(true);
 
     try {
-      await login(demoEmail, demoPassword)
-      navigate('/admin/dashboard', { replace: true })
+      await login(demoEmail, demoPassword);
+      navigate('/admin/dashboard', { replace: true });
     } catch (err) {
-      console.error('Quick login error', err)
-      setError('Login gagal. Pastikan container backend berjalan.')
+      console.error('Quick login error', err);
+      setError('Login gagal. Pastikan container backend berjalan.');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 sm:p-6">
@@ -89,7 +81,10 @@ export function LoginPage() {
           </div>
 
           <div className="relative z-10 space-y-2">
-            <Link to="/" className="inline-flex items-center space-x-2 font-black text-2xl text-white tracking-tight">
+            <Link
+              to="/"
+              className="inline-flex items-center space-x-2 font-black text-2xl text-white tracking-tight"
+            >
               <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-md">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
@@ -149,7 +144,9 @@ export function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs">Email Staff</Label>
+              <Label htmlFor="email" className="text-xs">
+                Email Staff
+              </Label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <Input
@@ -168,7 +165,9 @@ export function LoginPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-xs">Kata Sandi</Label>
+                <Label htmlFor="password" className="text-xs">
+                  Kata Sandi
+                </Label>
               </div>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -228,5 +227,5 @@ export function LoginPage() {
         </div>
       </motion.div>
     </div>
-  )
+  );
 }

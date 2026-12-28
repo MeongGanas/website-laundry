@@ -1,24 +1,25 @@
-import React from 'react'
-import { Printer, MessageCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { formatRupiah, formatDate, formatWhatsAppPhone } from '@/lib/utils'
-import { BRAND } from '@/lib/brand'
+import { Printer, MessageCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatRupiah, formatDate, formatWhatsAppPhone } from '@/lib/utils';
+import { BRAND } from '@/lib/brand';
 
 export function ThermalReceipt({ order, onClose }) {
-  if (!order) return null
+  if (!order) return null;
 
   const handlePrint = () => {
     // Isolated thermal print engine: prints clean receipt without modal background or UI artifacts
-    const iframe = document.createElement('iframe')
-    iframe.style.position = 'fixed'
-    iframe.style.right = '0'
-    iframe.style.bottom = '0'
-    iframe.style.width = '0'
-    iframe.style.height = '0'
-    iframe.style.border = '0'
-    document.body.appendChild(iframe)
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
 
-    const itemsRows = (order.items || []).map((item) => `
+    const itemsRows = (order.items || [])
+      .map(
+        (item) => `
       <tr>
         <td style="padding: 3px 0; border-bottom: 1px dotted #ccc; vertical-align: top;">
           <div style="font-weight: 600;">${item.service?.name || item.service_name || 'Layanan'}</div>
@@ -31,12 +32,14 @@ export function ThermalReceipt({ order, onClose }) {
           ${formatRupiah(item.subtotal)}
         </td>
       </tr>
-    `).join('')
+    `,
+      )
+      .join('');
 
-    const sisaTagihan = Math.max(0, (order.total_amount || 0) - (order.paid_amount || 0))
+    const sisaTagihan = Math.max(0, (order.total_amount || 0) - (order.paid_amount || 0));
 
-    const doc = iframe.contentWindow.document
-    doc.open()
+    const doc = iframe.contentWindow.document;
+    doc.open();
     doc.write(`
       <!DOCTYPE html>
       <html>
@@ -146,33 +149,37 @@ export function ThermalReceipt({ order, onClose }) {
           </div>
         </body>
       </html>
-    `)
-    doc.close()
+    `);
+    doc.close();
 
     setTimeout(() => {
-      iframe.contentWindow.focus()
-      iframe.contentWindow.print()
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
       setTimeout(() => {
         if (document.body.contains(iframe)) {
-          document.body.removeChild(iframe)
+          document.body.removeChild(iframe);
         }
-      }, 1000)
-    }, 250)
-  }
+      }, 1000);
+    }, 250);
+  };
 
   // Format WhatsApp message cleanly without broken characters or variation selectors
   const handleSendWhatsApp = () => {
-    if (!order.customer?.phone) return
-    const rawPhone = formatWhatsAppPhone(order.customer.phone)
+    if (!order.customer?.phone) return;
+    const rawPhone = formatWhatsAppPhone(order.customer.phone);
 
-    const trackUrl = `${window.location.origin}/track?invoice=${order.invoice_number}`
+    const trackUrl = `${window.location.origin}/track?invoice=${order.invoice_number}`;
 
     // Build items list cleanly
-    const itemsText = order.items && order.items.length > 0
-      ? order.items
-          .map((i) => `- ${i.service?.name || i.service_name || 'Layanan'}: ${i.quantity} ${i.service?.unit || i.unit || ''} (${formatRupiah(i.subtotal)})`)
-          .join('\n')
-      : ''
+    const itemsText =
+      order.items && order.items.length > 0
+        ? order.items
+            .map(
+              (i) =>
+                `- ${i.service?.name || i.service_name || 'Layanan'}: ${i.quantity} ${i.service?.unit || i.unit || ''} (${formatRupiah(i.subtotal)})`,
+            )
+            .join('\n')
+        : '';
 
     const lines = [
       `*EVE LAUNDRY - NOTA TRANSAKSI*`,
@@ -185,7 +192,9 @@ export function ThermalReceipt({ order, onClose }) {
       `- Total Biaya: *${formatRupiah(order.total_amount)}*`,
       `- Status Bayar: *${order.payment_status === 'paid' ? 'LUNAS (Terima Kasih)' : 'BELUM LUNAS'}*`,
       order.perfume ? `- Aroma Parfum: *${order.perfume}*` : null,
-      order.estimated_completion ? `- Estimasi Selesai: *${formatDate(order.estimated_completion)}*` : null,
+      order.estimated_completion
+        ? `- Estimasi Selesai: *${formatDate(order.estimated_completion)}*`
+        : null,
       itemsText ? `\n*Rincian Layanan:*\n${itemsText}` : null,
       ``,
       `*Lacak Status Cucian:*`,
@@ -193,16 +202,16 @@ export function ThermalReceipt({ order, onClose }) {
       ``,
       `------------------------------------------`,
       `_Eve Laundry - fresh clothes everyday._`,
-      `${BRAND.address} | WA ${BRAND.phoneDisplay}`
-    ].filter(Boolean).join('\n')
+      `${BRAND.address} | WA ${BRAND.phoneDisplay}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     // Clean any accidental non-breaking space (0xA0, 0x202F) and variation selectors (0xFE00 - 0xFE0F)
-    const cleanMessage = lines
-      .replace(/[\u00A0\u202F]/g, ' ')
-      .replace(/[\uFE00-\uFE0F]/g, '')
+    const cleanMessage = lines.replace(/[\u00A0\u202F]/g, ' ').replace(/[\uFE00-\uFE0F]/g, '');
 
-    window.open(`https://wa.me/${rawPhone}?text=${encodeURIComponent(cleanMessage)}`, '_blank')
-  }
+    window.open(`https://wa.me/${rawPhone}?text=${encodeURIComponent(cleanMessage)}`, '_blank');
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -212,7 +221,11 @@ export function ThermalReceipt({ order, onClose }) {
           <Printer className="w-4 h-4 mr-2" />
           Cetak Struk Thermal
         </Button>
-        <Button onClick={handleSendWhatsApp} variant="ghost" className="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 font-semibold border-0">
+        <Button
+          onClick={handleSendWhatsApp}
+          variant="ghost"
+          className="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 font-semibold border-0"
+        >
           <MessageCircle className="w-4 h-4 mr-2 text-emerald-600" />
           Kirim ke WhatsApp
         </Button>
@@ -283,9 +296,7 @@ export function ThermalReceipt({ order, onClose }) {
                   <td className="text-center py-1">
                     {item.quantity} {item.service?.unit || item.unit}
                   </td>
-                  <td className="text-right py-1 font-medium">
-                    {formatRupiah(item.subtotal)}
-                  </td>
+                  <td className="text-right py-1 font-medium">{formatRupiah(item.subtotal)}</td>
                 </tr>
               ))}
             </tbody>
@@ -304,7 +315,11 @@ export function ThermalReceipt({ order, onClose }) {
           </div>
           <div className="flex justify-between">
             <span>Sisa Tagihan:</span>
-            <span className={order.total_amount - order.paid_amount > 0 ? "text-rose-600 font-bold" : ""}>
+            <span
+              className={
+                order.total_amount - order.paid_amount > 0 ? 'text-rose-600 font-bold' : ''
+              }
+            >
               {formatRupiah(Math.max(0, order.total_amount - order.paid_amount))}
             </span>
           </div>
@@ -322,11 +337,7 @@ export function ThermalReceipt({ order, onClose }) {
             <span>Est. Selesai:</span>
             <span className="font-bold">{formatDate(order.estimated_completion)}</span>
           </div>
-          {order.notes && (
-            <div className="text-slate-600 italic">
-              Catatan: {order.notes}
-            </div>
-          )}
+          {order.notes && <div className="text-slate-600 italic">Catatan: {order.notes}</div>}
         </div>
 
         {/* Footer Notes & QR Info */}
@@ -340,6 +351,5 @@ export function ThermalReceipt({ order, onClose }) {
         </div>
       </div>
     </div>
-  )
+  );
 }
-

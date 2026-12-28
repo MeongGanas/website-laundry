@@ -11,7 +11,7 @@ export const BRAND = {
   phoneTel: '0811353585',
   waNumber: '62811353585',
   email: 'evelaundrysurabaya@gmail.com',
-}
+};
 
 export const waLink = (text) =>
-  `https://wa.me/${BRAND.waNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+  `https://wa.me/${BRAND.waNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

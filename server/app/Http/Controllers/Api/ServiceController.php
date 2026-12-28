@@ -77,6 +77,14 @@ class ServiceController extends Controller
     public function destroy($id)
     {
         $service = Service::findOrFail($id);
+
+        // Foreign key memakai cascade: menghapus layanan ikut menghapus rincian pesanan lama
+        if ($service->orderItems()->exists()) {
+            return response()->json([
+                'message' => 'Layanan ini sudah dipakai di pesanan, jadi tidak bisa dihapus.',
+            ], 409);
+        }
+
         $service->delete();
 
         return response()->json([
